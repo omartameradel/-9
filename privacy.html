@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>سياسة الخصوصية | المبرمج عمر تامر عادل</title>
+  <meta name="description" content="سياسة الخصوصية وشروط استخدام البيانات وإعلانات Google AdSense في موقع المبرمج عمر تامر محمد عادل (زعيم البرمجة).">
+  
+  <!-- الخطوط والأيقونات -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="https://omartamer.netlify.app/صورة زعيم البرمجة.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-color: #f0f3f8;
+      --card-bg: #ffffff;
+      --primary: #0066ff;
+      --secondary: #0a192f;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text);
+      line-height: 1.8;
+      overflow-x: hidden; /* منع أي اهتزاز أفقي في الهاتف */
+    }
+
+    /* شريط العنوان العلوي متجاوب */
+    header {
+      background: var(--secondary);
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: clamp(16px, 4vw, 20px);
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff, #00d2ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 70%;
+    }
+
+    .back-btn {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.12);
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.3s;
+      flex-shrink: 0;
+    }
+
+    .back-btn:hover {
+      background: var(--primary);
+    }
+
+    /* الحاوية الرئيسية */
+    .container {
+      max-width: 850px;
+      margin: 25px auto;
+      padding: 0 15px;
+    }
+
+    /* كارت العنوان الرئيسي */
+    .policy-header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding: 10px 0;
+    }
+
+    .policy-header h2 {
+      font-size: clamp(22px, 6vw, 34px);
+      color: var(--secondary);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .policy-header p {
+      color: var(--text-muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* تصميم بطاقات المحتوى متجاوب مع الموبايل */
+    .policy-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      transition: transform 0.3s ease;
+    }
+
+    .policy-card:hover {
+      border-color: var(--primary);
+    }
+
+    .policy-card h3 {
+      font-size: clamp(17px, 4.5vw, 20px);
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #f1f5f9;
+      padding-bottom: 10px;
+    }
+
+    .policy-card h3 i {
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .policy-card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 10px;
+      text-align: justify;
+      line-height: 1.8;
+    }
+
+    .policy-card ul {
+      list-style-type: disc;
+      margin-right: 20px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .policy-card ul li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+
+    /* تمييز خاص لبند إعلانات جوجل */
+    .adsense-highlight {
+      background: linear-gradient(135deg, rgba(0, 102, 255, 0.04), rgba(0, 210, 255, 0.08));
+      border-right: 4px solid var(--primary); /* تعديل لـ RTL */
+      border-left: none;
+    }
+
+    .adsense-highlight h3 {
+      color: #0d47a1;
+    }
+
+    /* روابط داخلية مجهزة للموبايل */
+    a.inline-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: none;
+      word-break: break-all; /* منع خروج الروابط الطويلة عن شاشة التليفون */
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    a.inline-link:hover {
+      text-decoration: underline;
+    }
+
+    /* الفوتر */
+    footer {
+      text-align: center;
+      background: var(--secondary);
+      color: #94a3b8;
+      padding: 25px 15px;
+      margin-top: 40px;
+      font-size: 13px;
+    }
+
+    footer p {
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* تعديلات شاشات الهواتف الصغيرة جداً */
+    @media (max-width: 480px) {
+      header { padding: 12px 15px; }
+      .back-btn span { display: none; } /* إخفاء الكلمة وترك السهم في الشاشات الصغيرة */
+      .back-btn { padding: 8px 10px; }
+      .policy-card { padding: 18px 15px; border-radius: 12px; }
+      .container { margin: 15px auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <h1>زعيم البرمجة - عمر تامر</h1>
+    <a href="home.html" class="back-btn" title="العودة للرئيسية">
+      <i class="fa-solid fa-arrow-right"></i>
+      <span>الرئيسية</span>
+    </a>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="container">
+    
+    <div class="policy-header">
+      <h2>سياسة الخصوصية</h2>
+      <p>تاريخ آخر تحديث: 2026 | نحترم خصوصيتك ونلتزم بحماية بياناتك بأعلى المعايير التقنية</p>
+    </div>
+
+    <!-- مقدمة سياسة الخصوصية -->
+    <div class="policy-card">
+      <h3><i class="fa-solid fa-shield-halved"></i> مقدمة عامة</h3>
+      <p>
+        في موقع المبرمج <strong>عمر تامر محمد عادل (زعيم البرمجة)</strong> والذي يمكن الوصول إليه عبر شبكة الإنترنت، تُعد خصوصية زوارنا ومستخدمينا من أهم أولوياتنا. توضح وثيقة سياسة الخصوصية هذه أنواع المعلومات الشخصية التي نقوم بجمعها وكيفية استخدامها وحمايتها عند تصفحك لموقعنا أو استخدامك للخدمات البرمجية والتعليمية التي نقدمها.
+      </p>
+    </div>
+
+    <!-- ملفات الدخول Log Files -->
+    <div class="policy-card">
+      <h3><i class="fa-solid fa-server"></i> ملفات الدخول (Log Files)</h3>
+      <p>
+        يتبع موقعنا إجراءات قياسية ومعتادة باستخدام ملفات الدخول. تقوم هذه الملفات بتسجيل الزوار عند زيارتهم للمواقع الإلكترونية. هذا إجراء طبيعي تقوم به جميع شركات الاستضافة وجزء من تحليلات خدمات الاستضافة. تشمل المعلومات التي تجمعها ملفات الدخول ما يلي:
+      </p>
+      <ul>
+        <li>عناوين بروتوكول الإنترنت (IP addresses).</li>
+        <li>نوع المتصفح وإصدار نظام التشغيل المستخدم.</li>
+        <li>مزود خدمة الإنترنت (ISP).</li>
+        <li>طابع التاريخ والوقت لزيارة الموقع.</li>
+        <li>صفحات الإحالة/الخروج وعدد النقرات للتحليل الديموغرافي وتحسين تجربة الاستخدام.</li>
+      </ul>
+      <p><strong>تنويه:</strong> هذه البيانات ليست مرتبطة بأي معلومات لتحديد الهوية الشخصية بشكل مباشر.</p>
+    </div>
+
+    <!-- ملفات تعريف الارتباط Cookies -->
+    <div class="policy-card">
+      <h3><i class="fa-solid fa-cookie-bite"></i> ملفات تعريف الارتباط (Cookies)</h3>
+      <p>
+        مثل أي موقع إلكتروني احترافي، يستخدم موقعنا "ملفات تعريف الارتباط" (Cookies). تُستخدم هذه الملفات لتخزين معلومات تتضمن تفضيلات الزوار، والصفحات التي قام الزائر بالوصول إليها أو زيارتها. تُستخدم هذه المعلومات لتحسين تجربة المستخدم من خلال تخصيص محتوى صفحتنا بناءً على نوع متصفح الزائر أو أي معلومات أخرى.
+      </p>
+    </div>
+
+    <!-- البند الإجباري الأهم لـ Google AdSense -->
+    <div class="policy-card adsense-highlight">
+      <h3><i class="fa-brands fa-google"></i> إعلانات جوجل وملف DART</h3>
+      <p>
+        تُعد شركة <strong>Google</strong> أحد الموردين ومزودي الطرف الثالث على موقعنا. وهي تستخدم ملفات تعريف الارتباط، المعروفة باسم ملفات تعريف ارتباط <strong>DoubleClick DART</strong>، لعرض الإعلانات لزوار موقعنا بناءً على زيارتهم لموقعنا والمواقع الأخرى على الإنترنت.
+      </p>
+      <p>
+        <strong>كيفية تعطيل تخصيص الإعلانات:</strong><br>
+        يمكن لزوار موقعنا الكرام اختيار عدم استخدام ملفات تعريف الارتباط DART لتعطيل تخصيص الإعلانات، وذلك من خلال زيارة سياسة الخصوصية الخاصة بشبكة جوجل الإعلانية عبر الرابط الرسمي التالي:
+        <br>
+        <a href="https://policies.google.com/technologies/ads" target="_blank" class="inline-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> policies.google.com/technologies/ads</a>
+      </p>
+    </div>
+
+    <!-- سياسات خصوصية الطرف الثالث -->
+    <div class="policy-card">
+      <h3><i class="fa-solid fa-handshake-angle"></i> سياسات الطرف الثالث</h3>
+      <p>
+        تستخدم خوادم الإعلانات أو شبكات الإعلانات التابعة لجهات خارجية تقنيات مثل ملفات تعريف الارتباط (Cookies) أو جافا سكريبت (JavaScript) أو إشارات الويب (Web Beacons) التي يتم استخدامها في إعلاناتها والروابط التي تظهر على موقعنا، والتي يتم إرسالها مباشرة إلى متصفح المستخدمين. إنهم يتلقون عنوان IP الخاص بك تلقائياً عندما يحدث هذا. تُستخدم هذه التقنيات لقياس فعالية حملاتهم الإعلانية و/أو لتخصيص محتوى الإعلان الذي تراه على المواقع التي تزورها.
+      </p>
+      <p>
+        ملاحظة: لا يمتلك موقعنا أي وصول أو تحكم في ملفات تعريف الارتباط هذه التي يستخدمها معلنو الطرف الثالث.
+      </p>
+    </div>
+
+    <!-- حماية حقوق المستخدم والتواصل -->
+    <div class="policy-card">
+      <h3><i class="fa-solid fa-envelope-open-text"></i> موافقتك والتواصل معنا</h3>
+      <p>
+        باستخدامك لموقعنا، فإنك توافق بموجب هذا على سياسة الخصوصية الخاصة بنا وتوافق على شروطها وأحكامها.
+      </p>
+      <p>
+        إذا كان لديك أي أسئلة إضافية، أو تتطلب مزيداً من المعلومات حول سياسة الخصوصية الخاصة بنا أو ترغب في تقديم طلب بخصوص بياناتك، فلا تتردد في التواصل معنا مباشرة عبر صفحة <a href="تواصل.html" class="inline-link">تواصل معنا</a> أو عبر البريد الإلكتروني الرسمي والدعم الفني عبر واتساب: <strong>201220893920+</strong>.
+      </p>
+    </div>
+
+  </div>
+
+  <!-- الفوتر -->
+  <footer>
+    <p>جميع الحقوق محفوظة &copy; 2026 | موقع المبرمج عمر تامر محمد عادل (زعيم البرمجة)</p>
+  </footer>
+
+</body>
+</html>

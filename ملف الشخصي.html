@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>الملف الشخصي - زعيم البرمجة</title>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+    <link rel="icon" type="image/png" href="https://omartamer.netlify.app/صورة زعيم البرمجة.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary: #1e3799;
+            --accent: #ff4d4d;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: right;
+        }
+
+        .user-header { text-align: center; margin-bottom: 30px; }
+        .avatar {
+            width: 80px; height: 80px; background: var(--primary);
+            color: white; border-radius: 50%; display: flex;
+            align-items: center; justify-content: center;
+            font-size: 35px; margin: 0 auto 15px; font-weight: bold;
+        }
+
+        .input-group { margin-bottom: 15px; }
+        label { font-size: 14px; font-weight: bold; color: #555; margin-bottom: 5px; display: block; }
+        
+        input {
+            width: 100%; padding: 14px; border: 2px solid #eee;
+            border-radius: 10px; outline: none; transition: 0.3s;
+            font-size: 16px;
+        }
+        input:focus { border-color: var(--primary); background: #fdfdfd; }
+
+        button {
+            width: 100%; padding: 14px; margin-top: 10px;
+            border: none; border-radius: 10px; font-weight: bold;
+            cursor: pointer; transition: 0.3s; font-family: 'Cairo';
+        }
+
+        .btn-save { background: var(--primary); color: white; }
+        .btn-pass { background: #f39c12; color: white; }
+        button:hover { opacity: 0.9; }
+
+        #passwordForm { display: none; margin-top: 20px; padding-top: 20px; border-top: 2px solid #eee; }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="user-header">
+            <div class="avatar" id="userInitial">ع</div>
+            <h2 id="usernameDisplay">تحميل...</h2>
+        </div>
+
+        <div class="input-group">
+            <label>رقم الهاتف</label>
+            <input type="tel" id="phoneInput" placeholder="01xxxxxxxx">
+            <button class="btn-save" onclick="savePhone()">💾 حفظ رقم الهاتف</button>
+        </div>
+
+        <button class="btn-pass" onclick="togglePasswordForm()">🔒 تغيير كلمة المرور</button>
+
+        <div id="passwordForm">
+            <label>كلمة المرور القديمة</label>
+            <input type="password" id="oldPassword" placeholder="••••••••">
+            
+            <label>كلمة المرور الجديدة</label>
+            <input type="password" id="newPassword" placeholder="••••••••">
+            
+            <label>تأكيد كلمة المرور</label>
+            <input type="password" id="confirmPassword" placeholder="••••••••">
+            
+            <button class="btn-save" onclick="changePassword()" style="background: #27ae60;">✅ تحديث كلمة المرور</button>
+        </div>
+    </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyDqXceaD8qaVJjift9tzVCOaN1jxVy3C0M",
+            authDomain: "homework-baf7d.firebaseapp.com",
+            projectId: "homework-baf7d",
+            storageBucket: "homework-baf7d.firebasestorage.app",
+            messagingSenderId: "851167846938",
+            appId: "1:851167846938:web:dfba12f189ed94b44567a3"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        const username = sessionStorage.getItem("username") || "زائر";
+        document.getElementById("usernameDisplay").textContent = username;
+        document.getElementById("userInitial").textContent = username.charAt(0).toUpperCase();
+
+        // تحميل الهاتف
+        db.collection("users").doc(username).get().then(doc => {
+            if (doc.exists && doc.data().phone) document.getElementById("phoneInput").value = doc.data().phone;
+        });
+
+        function savePhone() {
+            const phone = document.getElementById("phoneInput").value.trim();
+            db.collection("users").doc(username).update({ phone: phone })
+            .then(() => alert("✅ تم حفظ رقم الهاتف"));
+        }
+
+        function togglePasswordForm() {
+            const f = document.getElementById("passwordForm");
+            f.style.display = f.style.display === "block" ? "none" : "block";
+        }
+
+        function changePassword() {
+            const old = document.getElementById("oldPassword").value.trim();
+            const newP = document.getElementById("newPassword").value.trim();
+            const conf = document.getElementById("confirmPassword").value.trim();
+
+            if (newP !== conf) return alert("❌ كلمة المرور الجديدة غير متطابقة!");
+
+            db.collection("users").doc(username).get().then(doc => {
+                if (doc.data().password !== old) return alert("❌ كلمة المرور القديمة غير صحيحة");
+                db.collection("users").doc(username).update({ password: newP }).then(() => {
+                    alert("✅ تم تحديث كلمة المرور بنجاح");
+                    togglePasswordForm();
+                });
+            });
+        }
+    </script>
+</body>
+</html>

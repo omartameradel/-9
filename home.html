@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <!-- تعديل الميتا تاج لمنع التكبير العشوائي وإعطاء إحساس التطبيق -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>الرئيسية | زعيم البرمجة - عمر تامر</title>
+  <meta name="description" content="موقع عمر تامر محمد - مطور ومصمم مواقع ويب احترافية باستخدام HTML وCSS وJavaScript.">
+  <meta name="keywords" content="عمر تامر, زعيم البرمجة, مواقع ويب, برمجة, تصميم">
+  <meta name="author" content="Omar Tamer">
+  
+  <!-- 🔒 نظام الحماية: التحقق من تسجيل الدخول وإعادة التوجيه الفوري -->
+  <script>
+    if (!sessionStorage.getItem("username")) {
+      window.location.replace("index.html");
+    }
+  </script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://omarstor.online/صورة زعيم البرمجة.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- كود Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "عمر تامر محمد عادل",
+    "alternateName": "زعيم البرمجة – Programming Leader",
+    "url": "https://omartamer.netlify.app",
+    "image": "https://i.ibb.co/r9dXgZB/Screenshot-2025-06-12-193337.png",
+    "jobTitle": "مبرمج ومصمم واجهات",
+    "birthDate": "2012",
+    "nationality": "مصري",
+    "description": "عمر تامر محمد عادل هو مبرمج ومصمم مصري عمره 13 سنة، يقدم محتوى تعليمي احترافي لتعليم البرمجة وتصميم واجهات المواقع.",
+    "sameAs": [
+      "https://www.youtube.com/@omartameradel"
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-color: #f4f6f9;
+      --card-bg: #ffffff;
+      --primary: #0066ff;
+      --secondary: #0a192f;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+      -webkit-tap-highlight-color: transparent; /* إخفاء المربع الأزرق عند الضغط في الموبايل */
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text);
+      /* مسافة سفلية أكبر عشان الشريط السفلي وأجهزة الآيفون */
+      padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+      overflow-x: hidden;
+    }
+
+    /* شريط التنقل العلوي */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--secondary);
+      color: #fff;
+      padding: 15px 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: clamp(16px, 4vw, 18px);
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff, #00d2ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    nav.desktop { display: flex; gap: 20px; align-items: center; }
+    nav.desktop a, .dropdown-toggle {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    nav.desktop a:hover, .dropdown-toggle:hover { color: #00d2ff; }
+
+    /* القوائم المنسدلة */
+    .dropdown { position: relative; }
+    .dropdown-menu {
+      display: none;
+      position: absolute;
+      top: 35px;
+      left: 0;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      min-width: 150px;
+      z-index: 999;
+      border: 1px solid #e2e8f0;
+    }
+    .dropdown-menu button {
+      width: 100%;
+      padding: 12px 15px;
+      background: none;
+      border: none;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .dropdown-menu button:hover { background: #f1f5f9; color: var(--primary); }
+
+    /* المحتوى الرئيسي */
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .welcome-banner {
+      background: linear-gradient(135deg, var(--primary), #003399);
+      color: #fff;
+      padding: 25px 15px;
+      border-radius: var(--radius);
+      margin-bottom: 25px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0, 102, 255, 0.25);
+    }
+    .welcome-banner h2 { font-size: clamp(20px, 5vw, 28px); font-weight: 800; line-height: 1.4; }
+
+    /* كارت التعريف المطور */
+    .about-card {
+      background: var(--card-bg);
+      padding: 25px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+    .about-card h1 {
+      font-size: clamp(18px, 5vw, 24px);
+      color: var(--primary);
+      margin-bottom: 15px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+    .about-card p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .about-card strong { color: var(--text); }
+    
+    .links-list {
+      margin-top: 20px;
+      background: #f8fafc;
+      padding: 15px;
+      border-radius: 12px;
+      border-right: 4px solid var(--primary);
+    }
+    .links-list ul { list-style: none; }
+    .links-list li { margin-bottom: 8px; font-size: 14px; }
+    .links-list a { color: var(--primary); text-decoration: none; font-weight: 700; word-break: break-all; }
+
+    .skills-section { margin-top: 25px; }
+    .skills-section h3 { font-size: 17px; margin-bottom: 12px; color: var(--secondary); }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; }
+    .skills-list li {
+      background: #e2e8f0;
+      color: #334155;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* عناوين الأقسام */
+    .section-title {
+      text-align: center;
+      font-size: clamp(20px, 5vw, 24px);
+      font-weight: 800;
+      margin: 35px 0 20px;
+      color: var(--secondary);
+    }
+
+    /* معرض الصور الجذاب للموبايل */
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+    .image-gallery img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      cursor: zoom-in;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .image-gallery img:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    }
+
+    /* ❓ قسم الأسئلة الشائعة (FAQ) */
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto 30px;
+    }
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+    }
+    .faq-question {
+      width: 100%;
+      padding: 16px;
+      text-align: right;
+      background: none;
+      border: none;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--secondary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+    .faq-question:hover { background: #f8fafc; }
+    .faq-answer {
+      display: none;
+      padding: 0 16px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.8;
+      border-top: 1px dashed #e2e8f0;
+      padding-top: 12px;
+    }
+
+    /* ⭐ قسم تقييمات الـ 30 مستخدم (شريط متحرك انسيابي) */
+    .reviews-wrapper {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      margin-bottom: 40px;
+      padding: 10px 0;
+      mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent);
+    }
+    .reviews-track {
+      display: flex;
+      gap: 15px;
+      width: max-content;
+      animation: scrollReviews 40s linear infinite;
+    }
+    .reviews-track:hover, .reviews-track:active {
+      animation-play-state: paused;
+    }
+    @keyframes scrollReviews {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    .review-card {
+      background: var(--card-bg);
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+      width: 280px; /* مقاس مثالي لشاشة الموبايل */
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--primary), #00d2ff);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .user-info h4 { font-size: 14px; color: var(--secondary); margin-bottom: 2px; }
+    .user-info span { font-size: 11px; color: var(--text-muted); }
+    .stars { color: #facc15; font-size: 13px; margin-bottom: 8px; }
+    .review-text { font-size: 13px; color: var(--text-muted); line-height: 1.6; white-space: normal; }
+
+    /* شريط الموبايل السفلي (App Bottom Bar) متوافق مع الآيفون */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+      /* دعم للـ Safe Area للآيفون */
+      padding: 8px 15px calc(8px + env(safe-area-inset-bottom, 0px));
+      z-index: 1000;
+      border-top: 1px solid #f1f5f9;
+    }
+    .mobile-nav a, .mobile-nav .dropdown-toggle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 700;
+      background: none;
+      border: none;
+      gap: 4px;
+      padding: 5px;
+    }
+    .mobile-nav i { font-size: 20px; transition: transform 0.2s; }
+    .mobile-nav a.active, .mobile-nav a:hover, .mobile-nav .dropdown-toggle:hover { color: var(--primary); }
+    .mobile-nav a:active i { transform: scale(0.9); }
+    
+    .mobile-nav .dropdown-menu {
+      top: auto;
+      bottom: calc(65px + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 180px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    /* الفوتر */
+    footer {
+      text-align: center;
+      background: var(--secondary);
+      color: #94a3b8;
+      padding: 30px 15px calc(30px + env(safe-area-inset-bottom, 0px));
+      margin-top: 40px;
+    }
+
+    /* النافذة المنبثقة للصورة */
+    .overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+      z-index: 9999;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px;
+    }
+    .overlay img { max-width: 100%; max-height: 70vh; border-radius: 12px; margin-bottom: 20px; }
+    .download-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 102, 255, 0.4);
+      font-size: 14px;
+    }
+
+    /* شاشات الموبايل (التجاوب الكامل) */
+    @media (max-width: 768px) {
+      header { justify-content: center; } /* توسيط اللوجو في الموبايل */
+      nav.desktop { display: none; }
+      .mobile-nav { display: flex; justify-content: space-around; align-items: center; }
+      .image-gallery { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+
+  <!-- Firebase CDN -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+</head>
+<body>
+
+  <!-- شريط التنقل للكمبيوتر والموبايل -->
+  <header>
+    <h1>المبرمج عمر تامر محمد</h1>
+    <div class="header-actions">
+      <!-- زر الإشعارات مدمج في الهيدر ليظهر دائماً -->
+ 
+
+      <nav class="desktop">
+        <a href="home.html">الرئيسية</a>
+        <a href="video.html" class="active">الفيديوهات</a>
+        <a href="تواصل.html">تواصل</a>
+    <a href="workme.html"></i> اعملنا</a>
+        <div class="dropdown">
+          <button class="dropdown-toggle" onclick="toggleDropdown('desktop')"><span id="userName"></span> <i class="fa-solid fa-chevron-down" style="font-size: 10px;"></i></button>
+          <div class="dropdown-menu" id="dropdownDesktop">
+            <button onclick="location.href='ملف الشخصي.html'"><i class="fa-solid fa-user"></i> الملف الشخصي</button>
+            <button onclick="logout()" style="color: crimson;"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- لافتة الترحيب -->
+    <div class="welcome-banner">
+      <h2 id="greeting">مرحباً بك في موقع زعيم البرمجة</h2>
+    </div>
+
+    <!-- كارت تعريف عمر تامر -->
+    <section class="about-card">
+      <h1>من هو المبرمج عمر تامر محمد عادل؟</h1>
+      <p>
+        <strong>عمر تامر محمد عادل</strong> هو مبرمج ومصمم واجهات مواقع <strong>مصري يبلغ من العمر 13 عامًا</strong>، بدأ رحلته في عالم البرمجة في سن مبكرة، وتمكن خلال وقت قصير من إثبات نفسه كمطور ومبدع في تصميم صفحات الويب وتطبيقات الإنترنت باستخدام لغات البرمجة: <strong>HTML، CSS، وJavaScript</strong>.
+      </p>
+      <p>
+        يُعرف عمر بلقبه على الإنترنت <strong>"زعيم البرمجة – Programming Leader"</strong>، ويقدم محتوى تعليمي رائع على قناته الرسمية في YouTube، يساعد فيه الشباب على تعلم البرمجة بطريقة سهلة وعملية، مع التركيز على تصميم <strong>واجهات المستخدم (UI)</strong> وتجربة الاستخدام.
+      </p>
+
+      <div class="skills-section">
+        <h3>🚀 مهاراتي الأساسية:</h3>
+        <ul class="skills-list">
+          <li>HTML5 & CSS3</li>
+          <li>JavaScript ES6</li>
+          <li>Responsive Design</li>
+          <li>UI/UX Layouts</li>
+          <li>Web Performance</li>
+        </ul>
+      </div>
+
+      <div class="links-list">
+        <ul>
+          <li>🌐 الموقع الرسمي: <a href="https://omarstor.online" target="_blank">omarstor.online</a></li>
+          <li>📺 قناة اليوتيوب: <a href="https://www.youtube.com/@omartameradel" target="_blank">@omartameradel</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- معرض الصور -->
+    <h2 class="section-title">معرض الصور والأعمال</h2>
+    <section class="image-gallery">
+      <img src="https://res.cloudinary.com/dorrpdul5/image/upload/v1752737867/logo_wxn5wy.png" onclick="showFullImage(this.src)" alt="أعمال عمر تامر">
+      <img src="https://res.cloudinary.com/dorrpdul5/image/upload/v1752737881/%D8%B5%D9%88%D8%B1%D8%A9_%D8%A8%D8%B1%D9%85%D8%AC%D8%A9_tg1gn4.png" onclick="showFullImage(this.src)" alt="زعيم البرمجة">
+      <img src="https://res.cloudinary.com/dorrpdul5/image/upload/v1752737940/file_gosvxg.jpg" onclick="showFullImage(this.src)" alt="تصميم مواقع">
+      <img src="https://res.cloudinary.com/dorrpdul5/image/upload/v1752738006/7587868e-a17d-43ad-8c7b-091df534fb38_zgrlpf.jpg" onclick="showFullImage(this.src)" alt="برمجة">
+      <img src="https://res.cloudinary.com/dorrpdul5/image/upload/v1752738038/482236654_122204427608164363_2004127349059533219_n_zw9bwq.jpg" onclick="showFullImage(this.src)" alt="محتوى تعليمي">
+      <img src="https://res.cloudinary.com/dorrpdul5/image/upload/v1752738082/482007103_1076281557869402_4842742535121225851_n_tawxex.jpg" onclick="showFullImage(this.src)" alt="عمر تامر">
+    </section>
+
+    <!-- ⭐ تقييمات وأراء 30 مستخدم (شريط متحرك) -->
+    <h2 class="section-title">أراء وتقييمات مجتمع زعيم البرمجة </h2>
+    <div class="reviews-wrapper">
+      <div class="reviews-track" id="reviewsContainer">
+        <!-- يتم جلب الـ 30 تقييم عبر الجافاسكريبت تلقائياً -->
+      </div>
+    </div>
+
+    <!-- ❓ الأسئلة الشائعة FAQ -->
+    <h2 class="section-title">الأسئلة الشائعة</h2>
+    <div class="faq-container">
+      <div class="faq-item">
+        <button class="faq-question">من هو زعيم البرمجة؟ <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">هو المبرمج المصري عمر تامر محمد عادل (13 سنة)، متخصص في تطوير واجهات المواقع ومبدع في تقديم المحتوى التعليمي.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">ما هي اللغات البرمجية التي يستخدمها؟ <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">يعتمد بشكل أساسي على HTML5, CSS3, و JavaScript، بالإضافة إلى التعامل مع قواعد بيانات Firebase وتصميم الواجهات المتجاوبة.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">كيف يمكنني التواصل لطلب تصميم؟ <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">يمكنك التواصل مباشرة عبر صفحة "تواصل معنا" بالموقع، أو مراسلتنا فوراً عبر الواتساب على الرقم المخصص للدعم الفني.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">هل المحتوى التعليمي مجاني بالكامل؟ <i class="fa-solid fa-chevron-down"></i></button>
+        <div class="faq-answer">نعم، جميع الدروس والكورسات المنشورة على قناة "زعيم البرمجة" مجانية 100% وتهدف لمساعدة الشباب العربي في دخول مجال البرمجة.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- تكبير الصورة للتحميل -->
+  <div class="overlay" id="overlay" onclick="hideOverlay()">
+    <img id="fullImage" src="" onclick="event.stopPropagation()">
+    <a id="downloadLink" download>
+      <button class="download-btn"><i class="fa-solid fa-download"></i> تحميل الصورة</button>
+    </a>
+  </div>
+
+  <!-- الفوتر المظبوط 100% بدون تداخل الأيقونات -->
+  <footer>
+    <div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 15px; direction: rtl;">
+      <a href="https://www.facebook.com/profile.php?id=61556937486550" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; direction: ltr; color: #fff; text-decoration: none; font-weight: 600;">
+        <i class="fa-brands fa-facebook" style="color: #1877f2; font-size: 18px;"></i>
+        <span>Facebook</span>
+      </a> 
+      <span style="color: #64748b;">•</span>
+      <a href="https://wa.me/201220893920" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; direction: ltr; color: #fff; text-decoration: none; font-weight: 600;">
+        <i class="fa-brands fa-whatsapp" style="color: #25d366; font-size: 18px;"></i>
+        <span>WhatsApp</span>
+      </a> 
+      <span style="color: #64748b;">•</span>
+      <a href="https://www.youtube.com/@omartameradel" target="_blank" style="display: inline-flex; align-items: center; gap: 6px; direction: ltr; color: #fff; text-decoration: none; font-weight: 600;">
+        <i class="fa-brands fa-youtube" style="color: #ff0000; font-size: 18px;"></i>
+        <span>YouTube</span>
+      </a> 
+      <span style="color: #64748b;">•</span>
+      <a href="السيرة الذاتية.html" style="display: inline-flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-weight: 600;">
+        <i class="fa-solid fa-file-lines" style="color: #facc15; font-size: 18px;"></i>
+        <span>السيرة الذاتية</span>
+      </a> 
+      <span style="color: #64748b;">•</span>
+      <a href="privacy.html" style="display: inline-flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-weight: 600;">
+        <i class="fa-solid fa-shield-halved" style="color: #00d2ff; font-size: 18px;"></i>
+        <span>الخصوصية</span>
+      </a>
+    </div>
+    <p style="margin-top: 20px; font-size: 13px; color: #64748b; text-align: center; line-height: 1.6;">تم التصميم والتطوير بواسطة زعيم البرمجة (عمر تامر عادل) &copy; 2026</p>
+  </footer>
+
+  <div class="mobile-nav">
+    <a href="home.html"><i class="fa-solid fa-house"></i> الرئيسية</a>
+    <a href="video.html" class="active"><i class="fa-solid fa-video"></i> ميديا</a>
+    <a href="تواصل.html"><i class="fa-solid fa-envelope"></i> تواصل</a>
+    
+    <!-- تم التعديل إلى أعمالنا مع تغيير الأيقونة لتناسبها -->
+    <a href="workme.html"><i class="fa-solid fa-briefcase"></i> أعمالنا</a>
+    
+    <div class="dropdown">
+      <button class="dropdown-toggle" onclick="toggleDropdown('mobile')">
+        <i class="fa-solid fa-user-gear"></i>
+        <span id="userNameMobile" style="font-size: 10px;">حسابي</span>
+      </button>
+      <div class="dropdown-menu" id="dropdownMobile">
+        <button onclick="location.href='ملف الشخصي.html'"><i class="fa-solid fa-user"></i> الملف الشخصي</button>
+        <button onclick="logout()" style="color: crimson;"><i class="fa-solid fa-right-from-bracket"></i> خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // تهيئة Firebase
+    const firebaseConfig = {
+      apiKey: "AIzaSyD4B49RUOXRXcW9S7Nv4puz9m7QKoAa_tE",
+      authDomain: "programomartamer-451a5.firebaseapp.com",
+      projectId: "programomartamer-451a5",
+      storageBucket: "programomartamer-451a5.firebasestorage.app",
+      messagingSenderId: "351835913301",
+      appId: "1:351835913301:web:d722fdcc9fb7b15c4468dc",
+      measurementId: "G-R5FJQY220K"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // جلب اسم المستخدم من الجلسة
+    const username = sessionStorage.getItem("username");
+    document.getElementById("userName").textContent = username || "حسابي";
+    document.getElementById("userNameMobile").textContent = username ? username.slice(0, 6) + '..' : "حسابي";
+    document.getElementById("greeting").textContent = username ? `مرحباً بك يا بطل، ${username} !` : "مرحباً بك في موقع زعيم البرمجة";
+
+    function logout() {
+      sessionStorage.clear();
+      window.location.href = "index.html";
+    }
+
+    // عرض وتحميل الصور
+    function showFullImage(src) {
+      const fullImage = document.getElementById("fullImage");
+      const downloadLink = document.getElementById("downloadLink");
+      const overlay = document.getElementById("overlay");
+      
+      fullImage.src = src;
+      fetch(src).then(res => res.blob()).then(blob => {
+        downloadLink.href = URL.createObjectURL(blob);
+        downloadLink.download = "Omar_Tamer_Image.jpg";
+      });
+      overlay.style.display = "flex";
+    }
+
+    function hideOverlay() {
+      document.getElementById("overlay").style.display = "none";
+    }
+
+    // التحكم في القوائم المنسدلة
+    function toggleDropdown(type) {
+      const menu = document.getElementById(type === "desktop" ? "dropdownDesktop" : "dropdownMobile");
+      const isVisible = menu.style.display === "block";
+      closeAllDropdowns();
+      menu.style.display = isVisible ? "none" : "block";
+    }
+
+    function closeAllDropdowns() {
+      document.getElementById("dropdownDesktop").style.display = "none";
+      document.getElementById("dropdownMobile").style.display = "none";
+    }
+
+    document.addEventListener("click", function(e) {
+      if (!e.target.closest(".dropdown")) closeAllDropdowns();
+    });
+
+    // ❓ تشغيل الأسئلة الشائعة (FAQ Accordion)
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const answer = button.nextElementSibling;
+        const isOpen = answer.style.display === 'block';
+        document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+        answer.style.display = isOpen ? 'none' : 'block';
+      });
+    });
+
+    // ⭐ توليد وعرض تقييمات 30 مستخدم في شريط متحرك (Infinite Marquee)
+    const reviewsData = [
+      {name: "أحمد علي", role: "مطوّر مبتدئ", text: "شرح عمر في اليوتيوب أسهل من كورسات مدفوعة كتير، استمر يا بطل!"},
+      {name: "محمود حسن", role: "طالب هندسة", text: "ما شاء الله 13 سنة والاحترافية دي! موقع ممتاز وسلس جداً على الموبايل."},
+      {name: "سارة محمد", role: "متدربة UI/UX", text: "الألوان وتناسق الخطوط في الموقع خرافي، فعلاً اسم على مسمى زعيم البرمجة."},
+      {name: "خالد عبد الله", role: "مهندس برمجيات", text: "فخور جداً برؤية شباب عربي بالمستوى ده، الكود نضيف والأداء سريع."},
+      {name: "ياسر إبراهيم", role: "متابع للقناة", text: "اتعلمت منك إزاي أربط الـ Firebase بالموقع في فيديو واحد، شكراً يا عمر!"},
+      {name: "منى السيد", role: "مصممة جرافيك", text: "معرض الصور وعرض الأعمال وطريقة التحميل احترافية لأبعد حد."},
+      {name: "كريم سامي", role: "طالب حاسبات", text: "نظام الدخول والحماية في الموقع بيفكرني بمواقع الشركات الكبيرة."},
+      {name: "عمر خالد", role: "مبرمج Front-End", text: "استخدامك لـ Glassmorphism والتصميم المتجاوب ممتاز جداً، عاش يا وحش."},
+      {name: "زياد طارق", role: "متابع دائم", text: "كل كورس بتنزله بيكون أحسن من اللي قبله، مستني كورس الجافاسكريبت المتقدم."},
+      {name: "نور كمال", role: "متدربة", text: "طريقة عرض الأسئلة والحلول السريعة سهلت عليا حاجات كتير كنت واقفة فيها."},
+      {name: "مصطفى سعد", role: "مستقل", text: "شغل عالي جداً.. ربنا يوفقك وتكون من أكبر مبرمجين العالم قريباً."},
+      {name: "طارق عادل", role: "طالب ثانوى", text: "بدايتي في الـ HTML كانت من قناتك، والحمد لله دلوقتي بعمل مواقع بنفسي."},
+      {name: "حازم إمام", role: "مطور ويب", text: "تجربة الاستخدام على التليفون مريحة جداً والشريط السفلي فكرته ممتازة."},
+      {name: "ريهام نبيل", role: "مبرمجة مبتدئة", text: "شرح مبسط بدون تعقيد، بجد أحسن محتوى عربي لتعليم النشء."},
+      {name: "آسر يوسف", role: "مطور تطبيقات", text: "كود سياسة الخصوصية ونظام التذاكر بيؤكد إنك فاهم معايير الويب الصح."},
+      {name: "إسلام مجدي", role: "متابع", text: "تحياتي ليك من الرياض يا عمر.. فخر للمبرمجين العرب كلهم."},
+      {name: "دنيا سمير", role: "طالبة", text: "الموقع شغال طيارة على فوني، التصميم هادي ومريح للعين."},
+      {name: "بلال أحمد", role: "مطور Backend", text: "التكامل بين واجهة المستخدم وقاعدة البيانات عندك معمول بذكاء شديد."},
+      {name: "حسام داوود", role: "مدرس حاسب آلي", text: "بعرض فيديوهاتك على طلابي في المدرسة كنموذج مشرف للشباب المبدع."},
+      {name: "شريف شاكر", role: "مهندس نظم", text: "تفاصيل صغيرة زي كتم الصوت في الإعلان وسلاسة الحركة بتفرق جداً."},
+      {name: "وليد فوزي", role: "مؤسس شركة ناشئة", text: "عندك مستقبل باهر يا عمر، واجهة الدعم الفني Connect عالمية."},
+      {name: "هدى فتحي", role: "متدربة", text: "أول مرة أفهم يعني إيه Responsive Design بجد كان من تطبيقك العملي."},
+      {name: "مازن رشدي", role: "مطور ألعاب", text: "عاش يا زعيم، منتظرين دروس في برمجة الألعاب بالـ JavaScript."},
+      {name: "رامي سعيد", role: "طالب", text: "موقع متكامل من كل النواحي، أسلوبك في الشرح بيخلي الصعب سهل."},
+      {name: "أيمن منصور", role: "محلل بيانات", text: "التنظيم والهيكلة البرمجية للموقع بتدل على عقلية مهندس محترف."},
+      {name: "ندى محمود", role: "مصممة مواقع", text: "ألهمتني أبدأ مشروعي الخاص، شكراً على كمية الطاقة الإيجابية اللي بتديها."},
+      {name: "عماد حمدي", role: "مبرمج سي بلس بلس", text: "نقلة نوعية في محتوى الويب العربي.. استمر وما تتوقفش أبداً."},
+      {name: "تامر حسني", role: "متابع دائم", text: "ربنا يحفظك ويبارك في موهبتك يا بطل، دايماً في ضهرك ومنتظرين الجديد."},
+      {name: "بهاء سلطان", role: "مطور مبتدئ", text: "حل مشكلة خروج العناصر في الموبايل اللي شرحتها أفادتني في موقعي."},
+      {name: "يوسف الشريف", role: "مهندس تقني", text: "تقييمي للموقع 10/10 بدون مجاملة.. الزعيم رقم 1 في البرمجة."}
+    ];
+
+    const reviewsContainer = document.getElementById("reviewsContainer");
+    
+    // دمج المصفوفة مع نفسها (60 كارت) للحركة المستمرة
+    const infiniteReviews = [...reviewsData, ...reviewsData];
+
+    infiniteReviews.forEach(r => {
+      const card = document.createElement("div");
+      card.className = "review-card";
+      card.innerHTML = `
+        <div>
+          <div class="review-header">
+            <div class="avatar">${r.name.charAt(0)}</div>
+            <div class="user-info">
+              <h4>${r.name}</h4>
+              <span>${r.role}</span>
+            </div>
+          </div>
+          <div class="stars">★★★★★</div>
+          <p class="review-text">"${r.text}"</p>
+        </div>
+      `;
+      reviewsContainer.appendChild(card);
+    });
+  </script>
+</body>
+</html>

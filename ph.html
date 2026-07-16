@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرفاع الصور | OMAR TAMER</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <link rel="icon" type="image/png" href="https://omartamer.netlify.app/صورة زعيم البرمجة.png">
+    <style> 
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap');
+        
+        :root {
+            --main-color: #ff4d4d;
+            --bg-dark: #0f0f0f;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-white: #ffffff;
+            --text-gray: #b0b0b0;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background-image: radial-gradient(circle at 50% 50%, #1a1a1a 0%, #000000 100%);
+        }
+
+        /* Navbar */
+        nav {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: bold; letter-spacing: 1px; }
+        .logo span { color: var(--main-color); }
+
+        /* Main Section */
+        .auth-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 120px 20px 60px;
+        }
+
+        .intro-text { text-align: center; margin-bottom: 30px; }
+        .intro-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, var(--main-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Card Container */
+        .card-container {
+            width: 100%;
+            max-width: 450px;
+            background: var(--card-bg);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .card-container:hover { border-color: var(--main-color); }
+
+        /* Upload Area Style */
+        .upload-zone {
+            border: 2px dashed rgba(255, 77, 77, 0.3);
+            padding: 40px 20px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: rgba(255, 255, 255, 0.03);
+            margin-bottom: 20px;
+        }
+
+        .upload-zone:hover {
+            border-color: var(--main-color);
+            background: rgba(255, 77, 77, 0.05);
+        }
+
+        .upload-zone i { font-size: 3rem; color: var(--main-color); margin-bottom: 15px; }
+
+        #fileInput { display: none; }
+
+        /* Results & Link Box */
+        .link-box {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid var(--main-color);
+            word-break: break-all;
+            font-family: monospace;
+            color: #4ade80; /* لون أخضر للرابط للتوضيح */
+            direction: ltr;
+        }
+
+        .preview-img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 2px solid var(--main-color);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: var(--main-color);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 20px rgba(255, 77, 77, 0.2);
+            margin-top: 15px;
+        }
+
+        .btn-submit:hover {
+            background: #ff3333;
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content p { color: var(--text-gray); font-size: 0.9rem; }
+        .footer-content b { color: var(--main-color); }
+
+        /* Display Transitions */
+        #resultArea, #displayView { display: none; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">OMAR <span>TAMER</span></div>
+</nav>
+
+<div class="auth-wrapper">
+    <div class="intro-text">
+        <h2>منصة رفع الصور الاحترافية</h2>
+        <p style="color: var(--text-gray);">ارفع صورتك واحصل على رابط مباشر فوراً</p>
+    </div>
+
+    <div class="card-container" id="uploadView">
+        <div class="upload-zone" onclick="document.getElementById('fileInput').click()">
+            <i class="fa-solid fa-cloud-arrow-up"></i>
+            <p>اضغط هنا لاختيار الصورة</p>
+            <p style="font-size: 0.8rem; color: var(--text-gray); margin-top: 5px;">JPG, PNG, GIF</p>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" onchange="handleUpload()">
+    </div>
+
+    <div class="card-container" id="resultArea">
+        <h3 style="margin-bottom: 15px;">✅ تم الرفع بنجاح</h3>
+        <div class="link-box" id="linkText"></div>
+        <button class="btn-submit" onclick="copyLink()"><i class="fa-regular fa-copy"></i> نسخ الرابط</button>
+        <button class="btn-submit" style="background: #333; box-shadow: none;" onclick="location.reload()">رفع ملف آخر</button>
+    </div>
+
+    <div class="card-container" id="displayView">
+        <h3 id="imageTitle">🖼️ عرض الصورة</h3>
+        <img id="previewImg" class="preview-img">
+        <button class="btn-submit" onclick="window.location.hash=''; location.reload();">ارفع صورتك أنت أيضاً</button>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <p>جميع الحقوق محفوظة © 2026 | تم التطوير بواسطة <b>OMAR TAMER</b></p>
+    </div>
+</footer>
+
+<script>
+    window.onload = () => {
+        const hash = window.location.hash;
+        if (hash && hash.includes('/photo-')) {
+            const imageData = localStorage.getItem(hash);
+            if (imageData) {
+                showImage(imageData);
+            } else {
+                alert("الصورة غير موجودة أو انتهت صلاحيتها");
+                window.location.hash = '';
+            }
+        }
+    }
+
+    function handleUpload() {
+        const file = document.getElementById('fileInput').files[0];
+        if (!file) return;
+
+        const ext = file.name.split('.').pop().toLowerCase();
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            const imageData = e.target.result;
+            const randomId = Math.floor(Math.random() * 9999999) + 1111111;
+            const customPath = `#/photo-${randomId}.${ext}`;
+
+            // حفظ في المتصفح
+            localStorage.setItem(customPath, imageData);
+
+            const fullUrl = window.location.origin + window.location.pathname + customPath;
+            
+            document.getElementById('uploadView').style.display = 'none';
+            document.getElementById('resultArea').style.display = 'block';
+            document.getElementById('linkText').innerText = fullUrl;
+        }
+        reader.readAsDataURL(file);
+    }
+
+    function showImage(data) {
+        document.getElementById('uploadView').style.display = 'none';
+        document.getElementById('displayView').style.display = 'block';
+        document.getElementById('previewImg').src = data;
+    }
+
+    function copyLink() {
+        const text = document.getElementById('linkText').innerText;
+        navigator.clipboard.writeText(text);
+        alert('تم نسخ الرابط بنجاح!');
+    }
+</script>
+
+</body>
+</html>

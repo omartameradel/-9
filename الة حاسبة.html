@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>زعيم الآلة الحاسبة | احترافية</title>
+  <link rel="icon" type="image/png" href="https://omartamer.netlify.app/صورة زعيم البرمجة.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --glass: rgba(255, 255, 255, 0.05);
+      --accent: #00d2ff;
+      --text: #ffffff;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+    }
+
+    .calculator {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      padding: 30px;
+      border-radius: 30px;
+      width: 100%;
+      max-width: 380px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    #result {
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--accent);
+      padding: 20px;
+      font-size: 28px;
+      border-radius: 15px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 20px;
+      border: 1px solid rgba(0, 210, 255, 0.2);
+      font-weight: bold;
+    }
+
+    .btns {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    button {
+      padding: 18px;
+      font-size: 18px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.05);
+      color: white;
+      transition: all 0.2s;
+    }
+
+    button:hover { background: rgba(0, 210, 255, 0.2); color: var(--accent); }
+    button.op { color: var(--accent); font-weight: bold; }
+    button.equal { background: var(--accent); color: #000; grid-column: span 2; }
+    button.equal:hover { background: #fff; }
+
+    .history {
+      margin-top: 20px;
+      background: rgba(0, 0, 0, 0.2);
+      padding: 15px;
+      border-radius: 12px;
+      max-height: 100px;
+      overflow-y: auto;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+
+    .home-btn {
+      display: block;
+      margin-top: 20px;
+      text-align: center;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div id="result">0</div>
+    <div class="btns">
+      <button onclick="clearResult()">C</button>
+      <button class="op" onclick="press('Math.sqrt(')">√</button>
+      <button class="op" onclick="press('Math.pow(')">xʸ</button>
+      <button class="op" onclick="press('/')">÷</button>
+      
+      <button onclick="press('7')">7</button>
+      <button onclick="press('8')">8</button>
+      <button onclick="press('9')">9</button>
+      <button class="op" onclick="press('*')">×</button>
+      
+      <button onclick="press('4')">4</button>
+      <button onclick="press('5')">5</button>
+      <button onclick="press('6')">6</button>
+      <button class="op" onclick="press('-')">−</button>
+      
+      <button onclick="press('1')">1</button>
+      <button onclick="press('2')">2</button>
+      <button onclick="press('3')">3</button>
+      <button class="op" onclick="press('+')">+</button>
+      
+      <button onclick="press('0')">0</button>
+      <button onclick="press('.')">.</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+
+    <div class="history" id="historyBox">السجل فارغ</div>
+    
+  </div>
+
+  <script>
+    let resultBox = document.getElementById("result");
+    let historyBox = document.getElementById("historyBox");
+    let input = "";
+
+    function press(val) {
+      input += val;
+      resultBox.innerText = input.replace('Math.sqrt(', '√').replace('Math.pow(', 'pow(');
+    }
+
+    function clearResult() {
+      input = "";
+      resultBox.innerText = "0";
+    }
+
+    function calculate() {
+      try {
+        let result = eval(input);
+        resultBox.innerText = result;
+        saveToHistory(input + " = " + result);
+        input = result.toString();
+      } catch (e) {
+        resultBox.innerText = "خطأ";
+        input = "";
+      }
+    }
+
+    function saveToHistory(record) {
+      let history = JSON.parse(localStorage.getItem("calcHistory") || "[]");
+      history.unshift(record);
+      if(history.length > 5) history.pop();
+      localStorage.setItem("calcHistory", JSON.stringify(history));
+      loadHistory();
+    }
+
+    function loadHistory() {
+      let history = JSON.parse(localStorage.getItem("calcHistory") || "[]");
+      historyBox.innerHTML = history.length ? history.map(h => `<div>${h}</div>`).join("") : "السجل فارغ";
+    }
+
+    loadHistory();
+  </script>
+</body>
+</html>

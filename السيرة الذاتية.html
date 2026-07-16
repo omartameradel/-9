@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عمر تامر محمد عادل - CV</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">        <link rel="icon" type="image/png" href="https://omartamer.netlify.app/صورة زعيم البرمجة.png">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #e3f2fd, #f0f4ff);
+      color: #333;
+      scroll-behavior: smooth;
+    }
+    header {
+      background: linear-gradient(to right, #0d47a1, #1976d2);
+      color: white;
+      padding: 20px 30px;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      border-radius: 0 0 16px 16px;
+      animation: slideDown 0.6s ease-in-out;
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .btns button {
+      padding: 10px 18px;
+      margin: 0 5px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: white;
+      color: #0d47a1;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .btns button:hover {
+      background: #bbdefb;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 140px auto 50px;
+      background: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      border-radius: 16px;
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      animation: fadeIn 0.8s ease;
+      overflow: hidden;
+    }
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .sidebar {
+      background: #e3f2fd;
+      padding: 30px 20px;
+      text-align: center;
+    }
+    .sidebar img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      border: 4px solid #2196f3;
+      transition: transform 0.3s ease;
+    }
+    .sidebar img:hover {
+      transform: scale(1.05);
+    }
+    .skills span {
+      display: inline-block;
+      background: #bbdefb;
+      color: #0d47a1;
+      margin: 5px;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+    .main {
+      padding: 30px;
+    }
+    .main h3 {
+      border-bottom: 2px solid #1976d2;
+      padding-bottom: 5px;
+      color: #0d47a1;
+      margin-top: 20px;
+    }
+    .main ul {
+      padding-right: 20px;
+    }
+    .main li {
+      margin-bottom: 10px;
+    }
+    .skills-section {
+      text-align: center;
+      margin: 50px auto;
+    }
+    .skills-section h2 {
+      font-size: 24px;
+      color: #0d47a1;
+      margin-bottom: 20px;
+    }
+    .skill-icons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .skill {
+      width: 100px;
+      height: 100px;
+      background: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.6s;
+    }
+    .skill:hover {
+      transform: rotate(360deg) scale(1.1);
+    }
+    .skill img {
+      width: 50px;
+      height: 50px;
+    }
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+      }
+    }
+    
+    
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>عمر تامر محمد عادل</h1>
+      <span>مبرمج ومصمم واجهات - Programming Leader 🚀</span>
+    </div>
+    <div class="btns">
+      <button onclick="window.print()">🖨️ طباعة</button>
+      <button onclick="downloadPDF()">📥 تحميل PDF</button>
+    </div>
+  </header>
+
+  <div class="container" id="cv">
+    <div class="sidebar">
+      <img src="https://i.ibb.co/9kvrBz1x/Screenshot-2025-06-12-193337.png" alt="الصورة الشخصية" />
+      <h2>عمر تامر</h2>
+      <p>Full-Stack Developer</p>
+      <hr />
+      <div class="skills">
+       
+<img src="https://i.ibb.co/zTRqZFQY/logo.png" alt="">   
+<h2>لوجو زعيم البرمجة</h2>   </div>
+
+<hr />
+
+
+<h3>📞 تواصل معي</h3>
+<div style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start; font-size: 16px;">
+  <a href="mailto:omartameradel600@gmail.com" target="_blank" style="text-decoration: none; color: #0d47a1; display: flex; align-items: center; gap: 8px;">
+    <img src="https://img.icons8.com/?size=100&id=7rhqrO588QcU&format=png&color=000000" width="20" height="20" alt="email" />
+    بريد إلكتروني
+  </a>
+  <a href="https://www.facebook.com/profile.php?id=61556937486550" target="_blank" style="text-decoration: none; color: #0d47a1; display: flex; align-items: center; gap: 3px;">
+    <img src="https://img.icons8.com/?size=100&id=13912&format=png&color=000000" width="10" height="10" alt="facebook" />
+    فيسبوك
+  </a>
+  <a href="https://wa.me/201220893920" target="_blank" style="text-decoration: none; color: #0d47a1; display: flex; align-items: center; gap: 8px;">
+    <img src="https://img.icons8.com/?size=100&id=I24lanX6Nq71&format=png&color=000000" width="20" height="20" alt="whatsapp" />
+    واتساب
+  </a>
+</div>
+
+
+    </div>
+
+
+    <div class="main">
+      <h1 style="font-size: 28px; color: #0d47a1;">من هو المبرمج عمر تامر محمد عادل؟</h1>
+  <p style="font-size: 18px; line-height: 1.8;">
+    <strong>عمر تامر محمد عادل</strong> هو مبرمج ومصمم واجهات مواقع <strong>مصري يبلغ من العمر 13 عامًا</strong>، بدأ رحلته في عالم البرمجة في سن مبكرة، وتمكن خلال وقت قصير من إثبات نفسه كمطور ومبدع في تصميم صفحات الويب وتطبيقات الإنترنت باستخدام لغات البرمجة مثل: 
+    <strong>HTML، CSS، وJavaScript</strong>.
+  </p>
+  <p style="font-size: 18px; line-height: 1.8;">
+    يُعرف عمر بلقبه على الإنترنت <strong>"زعيم البرمجة – Programming Leader"</strong>، ويقدم محتوى تعليمي رائع على قناته الرسمية في YouTube، يساعد فيه الشباب على تعلم البرمجة بطريقة سهلة وعملية.
+  </p>
+  <p style="font-size: 18px; line-height: 1.8;">
+    من أهم ما يميز عمر هو شغفه الكبير بتصميم <strong>واجهات المستخدم (UI)</strong> واهتمامه بتجربة المستخدم، حيث يعمل على تقديم مواقع ذات تصميم احترافي وأسلوب سلس يجذب المستخدم.
+  </p>
+  <h2 style="margin-top: 30px; font-size: 22px; color: #0d47a1;">🔗 روابط مهمة</h2>
+  <ul style="font-size: 18px; line-height: 2;">
+    <li>الموقع الرسمي: <a href="https://omartamer.netlify.app" target="_blank">https://omartamer.netlify.app</a></li>
+    <li>قناة اليوتيوب: <a href="https://www.youtube.com/@omartameradel" target="_blank">https://www.youtube.com/@omartameradel</a></li>
+  </ul>
+
+  <p style="font-size: 18px; line-height: 1.8;">
+    يسعى عمر إلى أن يصبح من أكبر المطورين في العالم، ويطمح إلى تطوير تطبيقات ومواقع تخدم المجتمع العربي وتُحدث فرقًا حقيقيًا.
+  </p>
+</section>
+مهاراتي الأساسية:
+  </p>
+  <ul>
+    <li>إتقان HTML5 وCSS3 لإنشاء هيكل وتصميم صفحات الويب.</li>
+    <li>استخدام JavaScript لإضافة تفاعلات ديناميكية وتحسين تجربة المستخدم.</li>
+    <li>تطبيق تقنيات التصميم المتجاوب (Responsive Design) لضمان توافق المواقع مع جميع الأجهزة.</li>
+    <li>تحسين أداء المواقع من خلال تقنيات التحميل الكسول (Lazy Loading) وتقليل حجم الملفات.</li>
+  </ul>
+  <p>
+  <section class="skills-section">
+    <h2>🧠 المهارات التقنية</h2>
+    <div class="skill-icons">
+      <div class="skill"><img src="https://cdn-icons-png.flaticon.com/512/1051/1051277.png" alt="HTML" title="HTML" /></div>
+      <div class="skill"><img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" alt="CSS" title="CSS" /></div>
+      <div class="skill"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="JavaScript" title="JavaScript" /></div>
+      <div class="skill"><img src="https://cdn-icons-png.flaticon.com/512/919/919851.png" alt="React" title="React" /></div>
+      <div class="skill"><img src="https://firebase.google.com/downloads/brand-guidelines/PNG/logo-vertical.png" alt="Firebase" title="Firebase" /></div>
+    </div>
+  </section>
+     
+      <h3>الخبرات</h3>
+      <ul>
+        <li>
+    أشبال مصر الرقمية - (2024 - الآن)</li>
+        <li>يعمل لدا شركة almentor</li>
+        <li>عمل لدا جوجل</li>
+      </ul>
+      <h3>اللغات</h3>
+      <ul>
+        <li>العربية (اللغة الأم)</li>
+        <li>الإنجليزية (جيد)</li>
+      </ul>
+      <h3>المؤهلات التعليمية</h3>
+      <ul>
+        <li>
+    صناعة الويب</li>
+        <li>صناعة التطبيقات</li>
+        <li>نظام تعليقات وتفاعلات</li>
+      </ul>
+    </div>
+  </div>
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+  function downloadPDF() {
+    const element = document.getElementById('cv');
+    
+    // تأخير بسيط للتأكد من تحميل كل شيء
+    setTimeout(() => {
+      html2pdf()
+        .set({
+          margin: 5,
+          filename: 'CV_OmarTamer.pdf',
+          image: { type: 'jpeg', quality: 1 },
+          html2canvas: {
+            scale: 3,
+            useCORS: true,
+            allowTaint: true,
+            logging: true
+          },
+          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        })
+        .from(element)
+        .save();
+    }, 500);
+  }
+</script>
+
+</div>
+<footer style="text-align: center; padding: 20px; background: #0d47a1; color: white; position: relative; bottom: 0; width: 100%;">
+  <p>© 2025 عمر تامر محمد عادل. جميع الحقوق محفوظة.</p>
+  <p>تم تصميم هذا السيرة الذاتية باستخدام HTML وCSS.</p>
+
+</footer>
+</div>
+
+  
+</body>
+</html>
+
+

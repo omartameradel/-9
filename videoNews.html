@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>  فيدوهات اخبار الزعيم </title>
+    <link
+      rel="icon"
+      type="image/png"
+      href="https://omartamer.netlify.app/صورة زعيم البرمجة.png"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        font-family: Cairo, sans-serif;
+        background: #f4f6f8; /* خلفية رمادية فاتحة وناعمة */
+        padding-bottom: 100px; /* لترك مساحة للتذييل الثابت */
+      }
+
+      /* ------------------ الرأس (Header) ------------------ */
+      .desktop-header,
+      .main-header {
+        background-color: #2c3e50;
+        color: #fff;
+        padding: 15px 20px;
+        font-weight: 700;
+        font-size: 18px;
+      }
+
+      .desktop-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .desktop-header a {
+        color: #fff;
+        text-decoration: none;
+        margin-right: 10px;
+        position: relative;
+        cursor: pointer;
+        font-size: 16px !important;
+      }
+
+      .mobile-footer {
+        display: none;
+      }
+
+      /* ------------------ استعلام الوسائط (Mobile View) ------------------ */
+      @media (max-width: 768px) {
+        .desktop-header {
+          display: none;
+        }
+        .main-header {
+          text-align: center;
+        }
+        /* ✅ تحسين تصميم التذييل الهاتفي (Mobile Footer) */
+        .mobile-footer {
+          display: flex;
+          justify-content: space-around;
+          align-items: center;
+          position: fixed;
+          bottom: 0;
+          width: 100%;
+          background-color: #34495e; /* لون داكن مختلف قليلاً */
+          color: #fff;
+          padding: 12px 0;
+          box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+          z-index: 1000;
+        }
+        .mobile-footer a {
+          color: #fff;
+          text-decoration: none;
+          font-size: 14px;
+          padding: 5px 10px;
+          border-radius: 5px;
+          transition: background-color 0.2s;
+        }
+        .mobile-footer a:active {
+          background-color: rgba(255, 255, 255, 0.2);
+        }
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      /* ------------------ العناوين والمحتوى ------------------ */
+      h2,
+      h3,
+      h4 {
+        text-align: center;
+        color: #007bff; /* لون أزرق جذاب للعناوين */
+        margin-top: 25px;
+        margin-bottom: 15px;
+      }
+
+      /* ✅ تحسين صندوق المحتوى (Media Box) */
+      .media-box {
+        background: #fff;
+        padding: 15px;
+        margin: 15px auto; /* هامش رأسي وأفقي موحد */
+        max-width: 600px;
+        border-radius: 12px; /* زيادة الانحناء قليلاً */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* ظل أقوى */
+        transition: transform 0.3s ease, box-shadow 0.3s ease; /* إضافة انتقال سلس */
+      }
+
+      .media-box img,
+      .media-box video {
+        width: 100%;
+        max-height: 300px;
+        object-fit: cover;
+        border-radius: 10px; /* انحناء متناسق */
+        margin-top: 10px;
+        cursor: pointer;
+      }
+
+      /* ✅ تحسين مظهر النصوص (Text Content) */
+      .text-content {
+        font-size: 17px; /* تكبير حجم الخط قليلاً */
+        background-color: #eaf6ff; /* خلفية فاتحة للنص تميزه */
+        padding: 18px;
+        border-left: 5px solid #007bff; /* خط جانبي أزرق كعلامة اقتباس */
+        border-radius: 8px;
+        white-space: pre-wrap;
+        line-height: 1.8; /* تباعد أكبر بين السطور */
+        color: #333; /* لون نص داكن */
+      }
+
+      .text-content a {
+        color: #007bff;
+        text-decoration: underline;
+      }
+
+      /* ✅ تحسين التاريخ والوقت (Timestamp) */
+      .timestamp {
+        font-size: 14px;
+        color: #6c757d; /* لون رمادي محايد */
+        margin-top: 10px;
+      }
+
+      .media-box:hover {
+        transform: translateY(-5px); /* رفع الصندوق قليلاً عند التحويم */
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      /* ✅ تحسين شكل الأزرار (Share Button) */
+      .share-btn {
+        margin-top: 15px;
+        background: #28a745; /* لون أخضر للمشاركة (أكثر حيوية) */
+        color: #fff;
+        border: none;
+        padding: 10px 20px; /* حجم أكبر يسهل الضغط عليه */
+        border-radius: 25px; /* شكل بيضاوي جميل */
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+      }
+
+      .share-btn:hover {
+        background-color: #218838;
+      }
+
+      /* ------------------ المودال (Modal) ------------------ */
+      #mediaModal {
+        display: none;
+        position: fixed;
+        z-index: 9999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        justify-content: center;
+        align-items: center;
+      }
+      #mediaModal img,
+      #mediaModal video {
+        max-width: 90%;
+        max-height: 90%;
+        border-radius: 10px;
+        box-shadow: 0 0 20px #000;
+      }
+      #mediaModal span {
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        color: #fff;
+        font-size: 40px;
+        cursor: pointer;
+      }
+      
+      /* ------------------ التذييل (Footer) ------------------ */
+      .footer {
+        text-align: center;
+        padding: 20px;
+        background-color: #2c3e50;
+        color: #fff;
+        font-size: 14px;
+        position: relative;
+        bottom: 0;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .footer a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="desktop-header">
+      <div>
+        <a href="https://omartamer.netlify.app/contactnews" target="_blank"
+          >التواصل</a
+        >
+      </div>
+      <div>موقع الاخبار (News)</div>
+    </header>
+
+    <div class="content">
+      <h3>الفيديوهات</h3>
+      <div id="videoContainer"></div>
+      <h3>الصور</h3>
+      <div id="imageContainer"></div>
+      <h3>النصوص</h3>
+      <div id="textContainer"></div>
+    </div>
+
+    <div id="mediaModal" onclick="closeModal()">
+      <span onclick="closeModal()">&times;</span>
+      <video id="modalVideo" controls style="display: none"></video>
+      <img id="modalImg" src="" style="display: none" />
+    </div>
+
+    <header class="mobile-footer">
+      <a href="https://omartamer.netlify.app/contactnews" target="_blank"
+        >التواصل</a
+      >
+    </header>
+
+    <div class="footer">
+      <p>
+        Made The Website of
+        <a href="https://www.facebook.com/omar.tamer.adel" target="_blank"
+          >Omar_Tamer</a
+        >
+      </p>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyCN9vN9zcPa6OCUnzin101OTtyOYBDSPEk",
+        authDomain: "bluetooth-4791f.firebaseapp.com",
+        projectId: "bluetooth-4791f",
+        storageBucket: "bluetooth-4791f.firebasestorage.app",
+        messagingSenderId: "80129288547",
+        appId: "1:80129288547:web:05c480484ba5eb1b908b56",
+        measurementId: "G-51VB9VFYFJ",
+      };
+      firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+
+      function formatTimestamp(e) {
+        if (!e) return "";
+        let t = e.toDate();
+        return ${t.toLocaleDateString()} - ${t.toLocaleTimeString()};
+      }
+
+      function openModal(url, type) {
+        const modal = document.getElementById("mediaModal");
+        const video = document.getElementById("modalVideo");
+        const img = document.getElementById("modalImg");
+        if (type === "video") {
+          video.src = url;
+          video.style.display = "block";
+          img.style.display = "none";
+        } else if (type === "image") {
+          img.src = url;
+          img.style.display = "block";
+          video.style.display = "none";
+        }
+        modal.style.display = "flex";
+      }
+
+      function closeModal() {
+        const modal = document.getElementById("mediaModal");
+        const video = document.getElementById("modalVideo");
+        modal.style.display = "none";
+        video.pause();
+      }
+
+      function copyLink(type, docId, btn) {
+        let prefix = "";
+        if (type === "video") prefix = "video_";
+        if (type === "img" || type === "image") prefix = "img_";
+        if (type === "text") prefix = "text_";
+        const newLink = https://omartamer.netlify.app/single_videoNews#${prefix}${docId};
+        navigator.clipboard.writeText(newLink).then(() => {
+          btn.innerText = "✅ تم النسخ";
+          setTimeout(() => {
+            btn.innerText = "🔗 مشاركة";
+          }, 2000);
+        });
+      }
+
+      function loadVideos() {
+        let container = document.getElementById("videoContainer");
+        container.innerHTML = "";
+        db.collection("videos")
+          .orderBy("timestamp", "desc")
+          .get()
+          .then((querySnapshot) => {
+            querySnapshot.forEach((doc) => {
+              let data = doc.data();
+              let videoId = video_${doc.id};
+              let box = document.createElement("div");
+              box.className = "media-box";
+              box.id = videoId;
+              box.innerHTML = `
+                      <h4>${data.name}</h4>
+                      <video onclick="openModal('${data.url}','video')" style="width: 100%; max-height: 70vh;">
+                          <source src="${data.url}" type="video/mp4">
+                          متصفحك لا يدعم تشغيل الفيديو.
+                      </video>
+                      <p class="timestamp">📅 ${formatTimestamp(
+                        data.timestamp
+                      )}</p>
+                      <button onclick="copyLink('video', '${doc.id}', this)" class="share-btn">
+                          🔗 مشاركة
+                      </button>`;
+              container.appendChild(box);
+            });
+            highlightIfAnchorExists();
+          });
+      }
+
+      function loadImages() {
+        let container = document.getElementById("imageContainer");
+        container.innerHTML = "";
+        db.collection("images")
+          .orderBy("timestamp", "desc")
+          .get()
+          .then((querySnapshot) => {
+            querySnapshot.forEach((doc) => {
+              let data = doc.data();
+              let imageId = image_${doc.id};
+              let box = document.createElement("div");
+              box.className = "media-box";
+              box.id = imageId;
+              box.innerHTML = `
+                      <h4>${data.name}</h4>
+                      <img src="${data.url}" alt="${data.name}" onclick="openModal('${data.url}','image')" style="width: 100%; max-height: 70vh; border-radius: 8px;">
+                      <p class="timestamp">📅 ${formatTimestamp(
+                        data.timestamp
+                      )}</p>
+                      <button onclick="copyLink('img', '${doc.id}', this)" class="share-btn">    🔗 مشاركة</button>`;
+              container.appendChild(box);
+            });
+          });
+      }
+
+      function loadTexts() {
+        let container = document.getElementById("textContainer");
+        container.innerHTML = "";
+        db.collection("texts")
+          .orderBy("timestamp", "desc")
+          .get()
+          .then((querySnapshot) => {
+            querySnapshot.forEach((doc) => {
+              let data = doc.data();
+              let textId = text_${doc.id};
+              let box = document.createElement("div");
+              box.className = "media-box";
+              box.id = textId;
+              let safeContent = data.content.replace(
+                /(https?:\/\/[^\s]+)/g,
+                '<a href="$1" target="_blank">$1</a>'
+              );
+              box.innerHTML = `
+                      <div class="text-content">${safeContent}</div>
+                      <p class="timestamp">📅 ${formatTimestamp(
+                        data.timestamp
+                      )}</p>
+                      <button onclick="copyLink('text', '${doc.id}', this)" class="share-btn">
+                          🔗 مشاركة
+                      </button>`;
+              container.appendChild(box);
+            });
+          });
+      }
+
+      function highlightIfAnchorExists() {
+        const hash = location.hash;
+        if (hash) {
+          const target = document.querySelector(hash);
+          if (target) {
+            target.classList.add("highlighted");
+            if (!target.querySelector(".close-btn")) {
+              const closeBtn = document.createElement("button");
+              closeBtn.className = "close-btn";
+              closeBtn.innerText = "❌";
+              closeBtn.onclick = () => {
+                target.style.display = "none";
+                window.history.pushState(
+                  "",
+                  document.title,
+                  window.location.pathname
+                );
+              };
+              target.appendChild(closeBtn);
+            }
+            target.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        }
+      }
+
+      // تحميل البيانات عند بدء تشغيل الصفحة
+      loadVideos();
+      loadImages();
+      loadTexts();
+    </script>
+  </body>
+</html>

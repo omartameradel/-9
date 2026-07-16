@@ -1,0 +1,73 @@
+<!doctype html><html lang=ar dir=rtl><head><meta charset=UTF-8><title>لوحة تحكم المدير</title>         <link rel="icon" type="image/png" href="https://omartamer.netlify.app/صورة زعيم البرمجة.png"><link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel=stylesheet><meta name=viewport content="width=device-width,initial-scale=1"><script src=https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js></script><script src=https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js></script><script src=https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js></script></head></html>
+  <style> body { font-family: 'Cairo', sans-serif; direction: rtl; background: #f0f0f0; margin: 0; padding: 0; }
+    .topbar { background: #1e3799; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .logout-btn, button { background: #e74c3c; border: none; padding: 5px 10px; color: white; border-radius: 4px; cursor: pointer; }
+    .section { margin: 20px; }
+    .box { background: white; padding: 10px; margin: 10px 0; border-radius: 5px; box-shadow: 0 0 5px #ccc; }
+    input, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin-top: 10px; }
+    video, img { width: 100%; border-radius: 8px; margin-top: 10px; }</style>
+</head>
+<body oncontextmenu="return false;">
+<div class="topbar">
+  <h2>لوحة تحكم المدير</h2>
+  <div>
+    <button class="logout-btn" onclick="logout()">تسجيل الخروج</button>
+  </div>
+</div>
+<div class="section">
+  <h3>المستخدمين</h3>
+<div id="usersContainer">
+  <h4>👦 المستخدمون الذكور</h4>
+  <div id="maleUsers"></div>
+
+  <h4>👧 المستخدمات الإناث</h4>
+  <div id="femaleUsers"></div>
+</div>
+</div>
+<div class="section">
+  <h1>رفع فيديو</h1>
+  <input type="file" id="videoFile" accept="video/*">
+  <input type="text" id="videoName" placeholder="اسم الفيديو">
+  <button onclick="uploadVideo()">رفع</button>
+</div>
+<div id="videoContainer" class="section"></div>
+<div class="section">
+  <h1>رفع صورة</h1>
+  <input type="file" id="imageFile" accept="image/*">
+  <input type="text" id="imageName" placeholder="اسم الصورة">
+  <button onclick="uploadImage()">رفع</button>
+</div>
+<div id="imageContainer" class="section"></div>
+<div class="section">
+  <h1>إضافة نص</h1>
+  <textarea id="textContent" rows="4" placeholder="اكتب النص هنا..."></textarea>
+  <button onclick="uploadText()">حفظ النص</button>
+</div>
+<div id="textContainer" class="section"></div>
+<div id="rightClickAlert">
+  <span id="closeAlert" onclick="this.parentElement.style.display='none'"></span>
+</div>
+<script>
+const firebaseConfig={apiKey:"AIzaSyDTyEZBO2U2UTWl-DJuJgYrS0oiKEDr6Jw",authDomain:"ahmed-saeed-669ab.firebaseapp.com",projectId:"ahmed-saeed-669ab"};firebase.initializeApp(firebaseConfig);const db=firebase.firestore(),cloudName="dquoqajno",uploadPreset="public_upload";function logout(){firebase.auth().signOut().then(()=>location.href="index.html")}function uploadMedia(e,t,n,o){let a=document.getElementById(e).files[0],l=document.getElementById(t).value.trim();if(!a||!l)return alert("يرجى إدخال البيانات");let i=new FormData;i.append("file",a),i.append("upload_preset","public_upload"),fetch(`https://api.cloudinary.com/v1_1/dquoqajno/${n}/upload`,{method:"POST",body:i}).then(e=>e.json()).then(e=>db.collection(o).add({name:l,url:e.secure_url,seenBy:[],timestamp:firebase.firestore.FieldValue.serverTimestamp()})).then(()=>{alert("تم الحفظ"),loadAll()})}function uploadVideo(){uploadMedia("videoFile","videoName","video","videos")}function uploadImage(){uploadMedia("imageFile","imageName","image","images")}function uploadText(){let e=document.getElementById("textContent").value.trim();if(!e)return alert("اكتب النص");db.collection("texts").add({content:e,seenBy:[],timestamp:firebase.firestore.FieldValue.serverTimestamp()}).then(()=>{alert("تم الحفظ"),document.getElementById("textContent").value="",loadTexts()})}function loginAsUser(e,t){db.collection("users").where("username","==",e).where("password","==",t).get().then(t=>{t.empty?alert("❌ بيانات الدخول غير صحيحة"):(sessionStorage.setItem("username",e),window.location.href="home.html")}).catch(e=>{console.error("خطأ في تسجيل الدخول:",e),alert("حدث خطأ أثناء الدخول")})}function deleteItem(e,t,n){confirm("هل تريد الحذف؟")&&db.collection(e).doc(t).delete().then(n)}function loadUsers(){let e=document.getElementById("maleUsers"),t=document.getElementById("femaleUsers");e.innerHTML="",t.innerHTML="",db.collection("users").get().then(n=>{n.forEach(n=>{let o=n.data(),a=document.createElement("div");a.className="box",a.innerHTML=`
+        <p>👤 الاسم: ${o.username}</p>
+        <p>🔑 كلمة المرور: ${o.password}</p>
+        <p>📞 رقم الهاتف: ${o.phone||"غير مسجل"}</p>
+        <p>⚧️ الجنس: ${o.gender||"غير محدد"}</p>
+        <button onclick="deleteItem('users','${n.id}',loadUsers)">❌ حذف</button>
+        <button onclick="loginAsUser('${o.username}', '${o.password}')">🟢 دخول إلى الحساب</button>
+      `;let l=(o.gender||"").toLowerCase();"ذكر"===l?e.appendChild(a):("انثى"===l||"أنثى"===l)&&t.appendChild(a)})})}function loadVideos(){let e=document.getElementById("videoContainer");e.innerHTML="",db.collection("videos").orderBy("timestamp","desc").get().then(t=>{if(t.empty){e.innerHTML="<p>لا توجد فيديوهات.</p>";return}t.forEach(t=>{let n=t.data(),o=document.createElement("div");o.className="box",o.innerHTML=`
+        <h4>${n.name}</h4>
+        <video controls><source src="${n.url}" type="video/mp4"></video>
+        <button onclick="deleteItem('videos','${t.id}',loadVideos)">❌ حذف</button>
+      `,e.appendChild(o)})})}function loadImages(){let e=document.getElementById("imageContainer");e.innerHTML="",db.collection("images").orderBy("timestamp","desc").get().then(t=>{if(t.empty){e.innerHTML="<p>لا توجد صور.</p>";return}t.forEach(t=>{let n=t.data(),o=document.createElement("div");o.className="box",o.innerHTML=`
+        <h4>${n.name}</h4>
+        <img src="${n.url}" alt="${n.name}">
+        <button onclick="deleteItem('images','${t.id}',loadImages)">❌ حذف</button>
+      `,e.appendChild(o)})})}function loadTexts(){let e=document.getElementById("textContainer");e.innerHTML="",db.collection("texts").orderBy("timestamp","desc").get().then(t=>{if(t.empty){e.innerHTML="<p>لا توجد نصوص.</p>";return}t.forEach(t=>{let n=t.data(),o=document.createElement("div");o.className="box",o.innerHTML=`
+        <div style="white-space:pre-wrap;">${n.content}</div>
+        <button onclick="deleteItem('texts','${t.id}',loadTexts)">❌ حذف</button>
+      `,e.appendChild(o)})})}function loadAll(){loadUsers(),loadVideos(),loadImages(),loadTexts()}window.onload=function(){document.getElementById("rightClickAlert").style.display="block",loadAll()},document.addEventListener("contextmenu",function(e){e.preventDefault()}),document.addEventListener("keydown",function(e){let t=[e.ctrlKey&&"u"===e.key.toLowerCase(),"F12"===e.key,e.ctrlKey&&e.shiftKey&&"i"===e.key.toLowerCase(),e.ctrlKey&&e.shiftKey&&"c"===e.key.toLowerCase(),e.ctrlKey&&"s"===e.key.toLowerCase(),e.ctrlKey&&"p"===e.key.toLowerCase()];t.some(Boolean)&&(e.preventDefault(),alert("\uD83D\uDEAB هذا الإجراء غير مسموح على هذا الموقع."))}),document.addEventListener("keydown",function(e){e.ctrlKey&&"q"===e.key.toLowerCase()&&(e.preventDefault(),window.open("https://www.facebook.com/omar.tamer.adel","_blank"))});
+
+</script>
+</body>
+</html>

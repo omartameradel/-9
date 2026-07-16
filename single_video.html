@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عرض المحتوى | زعيم البرمجة</title>
+  <link rel="icon" type="image/png" href="https://omartamer.netlify.app/صورة زعيم البرمجة.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0066ff;
+      --secondary: #0a192f;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: #f0f3f8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      color: #333;
+      padding: 20px;
+    }
+
+    .content-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      max-width: 100%;
+      width: 700px;
+      border: 1px solid rgba(0,0,0,0.03);
+    }
+
+    .content-container img, 
+    .content-container video {
+      width: 100%;
+      max-height: 70vh;
+      border-radius: 12px;
+      object-fit: contain;
+      background: #0f172a; /* خلفية سوداء للفيديوهات والصور */
+      margin-top: 15px;
+    }
+
+    .text-box {
+      text-align: right;
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 12px;
+      border-right: 4px solid var(--primary);
+      font-size: 16px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      margin-top: 15px;
+      color: #1e293b;
+    }
+
+    h2 {
+      color: var(--secondary);
+      font-weight: 800;
+      margin-top: 0;
+      font-size: 22px;
+    }
+
+    .loading {
+      font-size: 20px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 25px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 700;
+      font-size: 15px;
+      transition: all 0.3s;
+      box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+    }
+
+    .back-btn:hover {
+      transform: translateY(-2px);
+      background: #0052cc;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="content-container">
+    <div id="mediaContent" class="loading">
+      <i class="fa-solid fa-spinner fa-spin"></i> جاري تحميل المحتوى...
+    </div>
+    
+ 
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  
+  <script>
+    // تهيئة فايربيز
+    const firebaseConfig = {
+      apiKey: "AIzaSyDTyEZBO2U2UTWl-DJuJgYrS0oiKEDr6Jw",
+      authDomain: "ahmed-saeed-669ab.firebaseapp.com",
+      projectId: "ahmed-saeed-669ab"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+
+    // استخراج الـ Hash من الرابط
+    const hash = window.location.hash;
+    let docId = null;
+    let collectionName = null;
+    let contentType = null;
+
+    // تحديد نوع المحتوى واسم الـ Collection بناءً على الرابط
+    if (hash) {
+      if (hash.startsWith('#video_')) {
+        docId = hash.split('#video_')[1];
+        collectionName = 'videos';
+        contentType = 'video';
+      } else if (hash.startsWith('#image_')) {
+        docId = hash.split('#image_')[1];
+        collectionName = 'images';
+        contentType = 'image';
+      } else if (hash.startsWith('#text_')) {
+        docId = hash.split('#text_')[1];
+        collectionName = 'texts';
+        contentType = 'text';
+      }
+    }
+
+    const contentDiv = document.getElementById('mediaContent');
+
+    // جلب البيانات من فايربيز بناءً على النوع
+    if (docId && collectionName) {
+      db.collection(collectionName).doc(docId).get()
+        .then((doc) => {
+          if (doc.exists) {
+            const data = doc.data();
+            let htmlOutput = `<h2>${data.name || 'محتوى حصري'}</h2>`;
+
+            // بناء الـ HTML الخاص بكل نوع
+            if (contentType === 'video') {
+              htmlOutput += `
+                <video controls autoplay preload="metadata">
+                  <source src="${data.url}" type="video/mp4">
+                  متصفحك لا يدعم تشغيل الفيديو.
+                </video>
+              `;
+            } else if (contentType === 'image') {
+              htmlOutput += `
+                <img src="${data.url}" alt="${data.name || 'صورة'}">
+              `;
+            } else if (contentType === 'text') {
+              htmlOutput += `
+                <div class="text-box">${data.content}</div>
+              `;
+            }
+
+            contentDiv.innerHTML = htmlOutput;
+          } else {
+            contentDiv.innerHTML = '<h2 style="color: #ef4444;"><i class="fa-solid fa-triangle-exclamation"></i> المحتوى غير موجود أو تم حذفه!</h2>';
+          }
+        })
+        .catch((error) => {
+          console.error("Error getting document:", error);
+          contentDiv.innerHTML = '<h2 style="color: #ef4444;"><i class="fa-solid fa-circle-exclamation"></i> حدث خطأ أثناء الاتصال بقاعدة البيانات.</h2>';
+        });
+    } else {
+      contentDiv.innerHTML = '<h2 style="color: #ef4444;"><i class="fa-solid fa-link-slash"></i> رابط غير صالح أو تالف!</h2>';
+    }
+  </script>
+</body>
+</html>

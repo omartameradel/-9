@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>زعيم الجيمنج | Gamer Keyboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link rel="icon" type="image/png" href="https://omartamer.netlify.app/صورة زعيم البرمجة.png">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+    :root {
+      --neon-cyan: #00f2ff;
+      --neon-magenta: #ff00ff;
+      --glass: rgba(255, 255, 255, 0.05);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      background: radial-gradient(circle at center, #1a0033 0%, #000 100%);
+      color: white;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    canvas { position: fixed; top: 0; left: 0; z-index: -1; opacity: 0.3; }
+
+    .container { text-align: center; padding: 20px; width: 100%; max-width: 900px; }
+
+    h1 {
+      font-size: clamp(30px, 8vw, 60px);
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      margin: 20px 0;
+      background: linear-gradient(var(--neon-cyan), var(--neon-magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px var(--neon-cyan));
+    }
+
+    #display {
+      font-size: 24px;
+      color: var(--neon-cyan);
+      margin-bottom: 20px;
+      height: 30px;
+    }
+
+    #typing-input {
+      padding: 15px;
+      font-size: 18px;
+      width: 90%;
+      max-width: 500px;
+      background: rgba(0,0,0,0.5);
+      border: 2px solid var(--neon-cyan);
+      border-radius: 12px;
+      color: #fff;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+    }
+
+    /* تصميم الكيبورد الاحترافي */
+    .keyboard {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      gap: 8px;
+      margin: 30px auto;
+      background: rgba(0, 0, 0, 0.4);
+      padding: 20px;
+      border-radius: 15px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .key {
+      background: #111;
+      border: 1px solid #333;
+      border-radius: 6px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .key:hover { border-color: var(--neon-cyan); }
+
+    .key.active {
+      background: var(--neon-cyan);
+      color: #000;
+      box-shadow: 0 0 20px var(--neon-cyan);
+      transform: translateY(-2px);
+    }
+
+    .key.wide { grid-column: span 2; }
+    .key.space { grid-column: span 6; }
+
+    /* أزرار التحكم */
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .btn-ctrl {
+      background: transparent;
+      border: 2px solid var(--neon-magenta);
+      color: var(--neon-magenta);
+      padding: 10px 20px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .btn-ctrl:hover {
+      background: var(--neon-magenta);
+      color: #fff;
+      box-shadow: 0 0 15px var(--neon-magenta);
+    }
+
+    .home-btn {
+      margin-top: 30px;
+      background: var(--primary);
+      padding: 12px 30px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+  </style>
+</head>
+<body>
+<canvas id="matrix"></canvas>
+
+<div class="container">
+  <h1>Gamer Keyboard</h1>
+  <div id="display">READY TO TYPE</div>
+  <input type="text" id="typing-input" placeholder="اكتب لتبدأ التجربة...">
+
+  <div class="keyboard" id="keyboard">
+    <!-- المفاتيح -->
+    <div class="key">Esc</div>
+    <div class="key">1</div><div class="key">2</div><div class="key">3</div>
+    <div class="key">4</div><div class="key">5</div><div class="key">6</div>
+    <div class="key">7</div><div class="key">8</div><div class="key">9</div>
+    <div class="key">0</div>
+    <div class="key wide">Back</div>
+    <div class="key wide">Tab</div>
+    <div class="key">Q</div><div class="key">W</div><div class="key">E</div>
+    <div class="key">R</div><div class="key">T</div><div class="key">Y</div>
+    <div class="key">U</div><div class="key">I</div><div class="key">O</div>
+    <div class="key">P</div>
+    <div class="key wide">Enter</div>
+    <div class="key wide">Caps</div>
+    <div class="key">A</div><div class="key">S</div><div class="key">D</div>
+    <div class="key">F</div><div class="key">G</div><div class="key">H</div>
+    <div class="key">J</div><div class="key">K</div><div class="key">L</div>
+    <div class="key">Enter</div>
+    <div class="key wide">Shift</div>
+    <div class="key">Z</div><div class="key">X</div><div class="key">C</div>
+    <div class="key">V</div><div class="key">B</div><div class="key">N</div>
+    <div class="key">M</div>
+    <div class="key wide">Shift</div>
+    <div class="key space">SPACE</div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-ctrl" onclick="takeScreenshot()">📸 تصوير</button>
+    <button class="btn-ctrl" onclick="clearText()">🗑️ مسح</button>
+  </div>
+
+</div>
+
+<script>
+  // Matrix Effect
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  let w = canvas.width = window.innerWidth;
+  let h = canvas.height = window.innerHeight;
+  const ypos = Array(Math.floor(w/20)).fill(0);
+  
+  function matrix() {
+    ctx.fillStyle = '#0001';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#00f2ff';
+    ctx.font = '15px monospace';
+    ypos.forEach((y, ind) => {
+      ctx.fillText(String.fromCharCode(65 + Math.random()*26), ind*20, y);
+      if (y > h + Math.random()*1000) ypos[ind] = 0;
+      else ypos[ind] = y + 20;
+    });
+  }
+  setInterval(matrix, 50);
+
+  // Keyboard Logic
+  const display = document.getElementById('display');
+  const input = document.getElementById('typing-input');
+  
+  document.addEventListener('keydown', e => {
+    display.textContent = `KEY PRESSED: ${e.key.toUpperCase()}`;
+    const keys = document.querySelectorAll('.key');
+    keys.forEach(k => {
+      if(k.innerText.toLowerCase() === e.key.toLowerCase() || (e.key === " " && k.innerText === "SPACE")) {
+        k.classList.add('active');
+        setTimeout(() => k.classList.remove('active'), 200);
+      }
+    });
+  });
+
+  function clearText() { input.value = ""; display.textContent = "تم المسح"; }
+  
+  function takeScreenshot() {
+    html2canvas(document.querySelector(".container")).then(canvas => {
+      const link = document.createElement('a');
+      link.download = 'gamer-keyboard.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    });
+  }
+</script>
+</body>
+</html>
