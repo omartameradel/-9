@@ -3,303 +3,786 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عمر تامر محمد عادل - CV</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo&display=swap" rel="stylesheet">        <link rel="icon" type="image/png" href="https://omartamer.netlify.app/صورة زعيم البرمجة.png">
+  <title>عمر تامر محمد عادل - السيرة الذاتية | Programming Leader</title>
+  
+  <!-- أيقونة الموقع والخطوط العصرية -->
+  <link rel="icon" type="image/png" href="https://omartamer.netlify.app/صورة زعيم البرمجة.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  
   <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e3a8a;
+      --secondary: #06b6d4;
+      --accent: #3b82f6;
+      --bg-gradient: linear-gradient(135deg, #f0f7ff 0%, #e0effe 100%);
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 25px -5px rgba(37, 99, 235, 0.1), 0 8px 10px -6px rgba(37, 99, 235, 0.05);
+      --radius: 20px;
+    }
+
     * {
       box-sizing: border-box;
-    }
-    body {
       margin: 0;
+      padding: 0;
       font-family: 'Cairo', sans-serif;
-      background: linear-gradient(135deg, #e3f2fd, #f0f4ff);
-      color: #333;
-      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
     }
+
+    body {
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-top: 90px;
+      padding-bottom: 40px;
+    }
+
+    /* --- شريط التنقل العلوي الثابت --- */
     header {
-      background: linear-gradient(to right, #0d47a1, #1976d2);
+      background: rgba(30, 58, 138, 0.95);
+      backdrop-filter: blur(12px);
       color: white;
-      padding: 20px 30px;
+      padding: 15px 5%;
       position: fixed;
       width: 100%;
       top: 0;
+      left: 0;
       z-index: 1000;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
-      border-radius: 0 0 16px 16px;
-      animation: slideDown 0.6s ease-in-out;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    @keyframes slideDown {
-      from { transform: translateY(-100%); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
+
+    header .title-area h1 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 2px;
     }
+
+    header .title-area span {
+      font-size: 0.85rem;
+      color: #38bdf8;
+      font-weight: 600;
+      display: block;
+    }
+
+    .btns {
+      display: flex;
+      gap: 10px;
+    }
+
     .btns button {
       padding: 10px 18px;
-      margin: 0 5px;
       border: none;
-      border-radius: 8px;
+      border-radius: 12px;
       cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-print {
+      background: rgba(255, 255, 255, 0.15);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-print:hover {
       background: white;
-      color: #0d47a1;
-      font-weight: bold;
-      transition: background 0.3s;
+      color: var(--primary-dark);
+      transform: translateY(-2px);
     }
-    .btns button:hover {
-      background: #bbdefb;
+
+    .btn-pdf {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: white;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
+
+    .btn-pdf:hover {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+    }
+
+    /* --- حاوية السيرة الذاتية --- */
     .container {
-      max-width: 1000px;
-      margin: 140px auto 50px;
-      background: white;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-      border-radius: 16px;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      box-shadow: var(--shadow-lg);
+      border-radius: var(--radius);
       display: grid;
-      grid-template-columns: 1fr 2fr;
-      animation: fadeIn 0.8s ease;
+      grid-template-columns: 340px 1fr;
       overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      position: relative;
     }
-    @keyframes fadeIn {
-      0% { opacity: 0; transform: translateY(30px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
+
+    /* --- القائمة الجانبية (Sidebar) --- */
     .sidebar {
-      background: #e3f2fd;
-      padding: 30px 20px;
+      background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+      color: white;
+      padding: 40px 25px;
       text-align: center;
+      position: relative;
     }
-    .sidebar img {
-      width: 130px;
-      height: 130px;
+
+    .sidebar::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--secondary), var(--primary));
+    }
+
+    .profile-pic-container {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 20px;
+    }
+
+    .profile-pic {
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
-      margin-bottom: 15px;
-      border: 4px solid #2196f3;
-      transition: transform 0.3s ease;
+      border: 4px solid var(--secondary);
+      object-fit: cover;
+      padding: 3px;
+      background: #1e293b;
+      box-shadow: 0 0 25px rgba(6, 182, 212, 0.4);
+      transition: transform 0.4s ease;
     }
-    .sidebar img:hover {
-      transform: scale(1.05);
+
+    .profile-pic:hover {
+      transform: scale(1.05) rotate(3deg);
     }
-    .skills span {
+
+    .sidebar h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .sidebar .role-tag {
       display: inline-block;
-      background: #bbdefb;
-      color: #0d47a1;
-      margin: 5px;
-      padding: 6px 12px;
-      border-radius: 20px;
-      font-size: 13px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
     }
-    .main {
-      padding: 30px;
+
+    .sidebar-section {
+      text-align: right;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 20px;
     }
-    .main h3 {
-      border-bottom: 2px solid #1976d2;
-      padding-bottom: 5px;
-      color: #0d47a1;
-      margin-top: 20px;
-    }
-    .main ul {
-      padding-right: 20px;
-    }
-    .main li {
-      margin-bottom: 10px;
-    }
-    .skills-section {
-      text-align: center;
-      margin: 50px auto;
-    }
-    .skills-section h2 {
-      font-size: 24px;
-      color: #0d47a1;
-      margin-bottom: 20px;
-    }
-    .skill-icons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-    .skill {
-      width: 100px;
-      height: 100px;
-      background: white;
-      border-radius: 50%;
+
+    .sidebar-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 15px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-      transition: transform 0.6s;
+      gap: 8px;
     }
-    .skill:hover {
-      transform: rotate(360deg) scale(1.1);
+
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .skill img {
-      width: 50px;
-      height: 50px;
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
-    @media (max-width: 768px) {
-      .container {
-        grid-template-columns: 1fr;
+
+    .contact-item:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(56, 189, 248, 0.3);
+    }
+
+    .contact-item img {
+      width: 22px;
+      height: 22px;
+    }
+
+    .skills-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .badge:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .logo-container {
+      margin-top: 40px;
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .logo-container img {
+      width: 70px;
+      height: auto;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.3));
+    }
+
+    .logo-container h3 {
+      font-size: 1rem;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+
+    /* --- القسم الرئيسي (Main Content) --- */
+    .main {
+      padding: 40px 45px;
+      background: #ffffff;
+    }
+
+    .hero-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 15px;
+      line-height: 1.3;
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-title::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      right: 0;
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+
+    .bio-text {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 15px;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    .bio-text strong {
+      color: var(--text-main);
+      font-weight: 700;
+    }
+
+    .section-header {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 35px 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border-right: 5px solid var(--primary);
+    }
+
+    .list-styled {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .list-styled li {
+      position: relative;
+      padding-right: 28px;
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .list-styled li::before {
+      content: '✔';
+      position: absolute;
+      right: 0;
+      top: 0;
+      color: var(--primary);
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    /* --- شبكة المهارات التقنية --- */
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .skill-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 20px 10px;
+      text-align: center;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .skill-card:hover {
+      background: #ffffff;
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--secondary);
+    }
+
+    .skill-card img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      transition: transform 0.4s ease;
+    }
+
+    .skill-card:hover img {
+      transform: scale(1.15) rotate(5deg);
+    }
+
+    .skill-card span {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    /* --- الخبرات والروابط --- */
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .timeline-item {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      padding: 18px 20px;
+      border-radius: 16px;
+      border-right: 4px solid var(--secondary);
+      transition: transform 0.2s;
+    }
+
+    .timeline-item:hover {
+      transform: translateX(-5px);
+      background: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .timeline-item h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .timeline-item p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .links-box {
+      background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+      border: 1px solid #bfdbfe;
+      padding: 20px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .link-row a {
+      color: var(--primary);
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .link-row a:hover {
+      text-decoration: underline;
+      color: var(--primary-dark);
+    }
+
+    /* --- التذيل --- */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: var(--primary-dark);
+      color: white;
+      margin-top: 40px;
+      font-size: 0.95rem;
+    }
+
+    footer p {
+      margin: 4px 0;
+      opacity: 0.9;
+    }
+
+    /* =========================================================
+       ✨ تنسيقات الطباعة الحقيقية (Real Print Stylesheet) ✨
+       ========================================================= */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        color: #000000 !important;
       }
+
+      header, footer, .btns {
+        display: none !important;
+      }
+
+      .container {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        grid-template-columns: 300px 1fr !important;
+      }
+
+      .sidebar {
+        background: #0f172a !important;
+        color: #ffffff !important;
+        padding: 25px 15px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .main {
+        padding: 25px !important;
+      }
+
+      .skill-card, .timeline-item, .links-box, .section-header {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .skill-grid {
+        grid-template-columns: repeat(5, 1fr) !important;
+      }
+
+      * {
+        transition: none !important;
+        animation: none !important;
+      }
+    }
+
+    /* --- تصميم الشاشات الصغيرة (الموبايل) --- */
+    @media (max-width: 850px) {
+      body {
+        padding-top: 130px;
+      }
+
       header {
         flex-direction: column;
+        gap: 12px;
         text-align: center;
-        gap: 10px;
+        padding: 12px;
+      }
+
+      .container {
+        grid-template-columns: 1fr;
+        margin: 0 10px;
+      }
+
+      .sidebar {
+        padding: 30px 20px;
+      }
+
+      .main {
+        padding: 25px 20px;
+      }
+
+      .hero-title {
+        font-size: 1.6rem;
+      }
+
+      .skill-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
-    
-    
   </style>
 </head>
 <body>
 
+  <!-- شريط التحكم العلوي -->
   <header>
-    <div>
-      <h1>عمر تامر محمد عادل</h1>
+    <div class="title-area">
+      <h1>⚡ عمر تامر محمد عادل</h1>
       <span>مبرمج ومصمم واجهات - Programming Leader 🚀</span>
     </div>
     <div class="btns">
-      <button onclick="window.print()">🖨️ طباعة</button>
-      <button onclick="downloadPDF()">📥 تحميل PDF</button>
+      <button class="btn-print" onclick="window.print()">🖨️ طباعة السيرة</button>
+      <button class="btn-pdf" onclick="downloadPDF()">📥 تحميل PDF</button>
     </div>
   </header>
 
-  <div class="container" id="cv">
-    <div class="sidebar">
-      <img src="https://i.ibb.co/9kvrBz1x/Screenshot-2025-06-12-193337.png" alt="الصورة الشخصية" />
+  <!-- حاوية السيرة الذاتية (المستهدفة للتحميل) -->
+  <div class="container" id="cv-content">
+    
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar">
+      <div class="profile-pic-container">
+        <img src="https://i.ibb.co/9kvrBz1x/Screenshot-2025-06-12-193337.png" alt="عمر تامر" class="profile-pic" />
+      </div>
       <h2>عمر تامر</h2>
-      <p>Full-Stack Developer</p>
-      <hr />
-      <div class="skills">
-       
-<img src="https://i.ibb.co/zTRqZFQY/logo.png" alt="">   
-<h2>لوجو زعيم البرمجة</h2>   </div>
+      <span class="role-tag">Full-Stack Developer</span>
 
-<hr />
+      <div class="sidebar-section">
+        <div class="sidebar-title">📞 تواصل معي</div>
+        <div class="contact-list">
+          <a href="mailto:omartameradel600@gmail.com" target="_blank" class="contact-item">
+            <img src="https://img.icons8.com/?size=100&id=7rhqrO588QcU&format=png&color=ffffff" alt="Email" />
+            <span>البريد الإلكتروني</span>
+          </a>
+          <a href="https://wa.me/201220893920" target="_blank" class="contact-item">
+            <img src="https://img.icons8.com/?size=100&id=I24lanX6Nq71&format=png&color=ffffff" alt="WhatsApp" />
+            <span>واتساب المباشر</span>
+          </a>
+          <a href="https://www.facebook.com/profile.php?id=61556937486550" target="_blank" class="contact-item">
+            <img src="https://img.icons8.com/?size=100&id=13912&format=png&color=ffffff" alt="Facebook" />
+            <span>حساب فيسبوك</span>
+          </a>
+        </div>
+      </div>
 
+      <div class="sidebar-section">
+        <div class="sidebar-title">⚡ التقنيات والمهارات</div>
+        <div class="skills-badges">
+          <span class="badge">HTML5</span>
+          <span class="badge">CSS3</span>
+          <span class="badge">JavaScript</span>
+          <span class="badge">React.js</span>
+          <span class="badge">Firebase</span>
+          <span class="badge">UI/UX Design</span>
+          <span class="badge">Responsive Web</span>
+          <span class="badge">Git & GitHub</span>
+        </div>
+      </div>
 
-<h3>📞 تواصل معي</h3>
-<div style="display: flex; flex-direction: column; gap: 5px; align-items: flex-start; font-size: 16px;">
-  <a href="mailto:omartameradel600@gmail.com" target="_blank" style="text-decoration: none; color: #0d47a1; display: flex; align-items: center; gap: 8px;">
-    <img src="https://img.icons8.com/?size=100&id=7rhqrO588QcU&format=png&color=000000" width="20" height="20" alt="email" />
-    بريد إلكتروني
-  </a>
-  <a href="https://www.facebook.com/profile.php?id=61556937486550" target="_blank" style="text-decoration: none; color: #0d47a1; display: flex; align-items: center; gap: 3px;">
-    <img src="https://img.icons8.com/?size=100&id=13912&format=png&color=000000" width="10" height="10" alt="facebook" />
-    فيسبوك
-  </a>
-  <a href="https://wa.me/201220893920" target="_blank" style="text-decoration: none; color: #0d47a1; display: flex; align-items: center; gap: 8px;">
-    <img src="https://img.icons8.com/?size=100&id=I24lanX6Nq71&format=png&color=000000" width="20" height="20" alt="whatsapp" />
-    واتساب
-  </a>
-</div>
+      <div class="sidebar-section">
+        <div class="sidebar-title">🌐 اللغات</div>
+        <div class="contact-list" style="color: #cbd5e1; font-size: 0.95rem;">
+          <div>• <strong>العربية:</strong> اللغة الأم</div>
+          <div>• <strong>الإنجليزية:</strong> مستوى جيد جداً</div>
+        </div>
+      </div>
 
+      <div class="logo-container">
+        <img src="https://i.ibb.co/zTRqZFQY/logo.png" alt="لوجو زعيم البرمجة" />
+        <h3>زعيم البرمجة<br>Programming Leader 🚀</h3>
+      </div>
+    </aside>
 
-    </div>
+    <!-- المحتوى الرئيسي -->
+    <main class="main">
+      <h1 class="hero-title">من هو المبرمج عمر تامر محمد عادل؟</h1>
+      
+      <p class="bio-text" style="margin-top: 15px;">
+        <strong>عمر تامر محمد عادل</strong> هو مبرمج ومصمم واجهات مواقع <strong>مصري يبلغ من العمر 15 عامًا</strong>، بدأ رحلته في عالم البرمجة في سن مبكرة، وتمكن خلال وقت قصير من إثبات نفسه كمطور ومبدع في تصميم صفحات الويب وتطبيقات الإنترنت باستخدام لغات البرمجة الحديثة مثل: <strong>HTML، CSS، وJavaScript</strong>.
+      </p>
+      
+      <p class="bio-text">
+        يُعرف عمر بلقبه الشهير على الإنترنت <strong>"زعيم البرمجة – Programming Leader"</strong>، ويقدم محتوى تعليمي رائع ومتميز على قناته الرسمية في YouTube، يساعد فيه الشباب والمبتدئين على تعلم البرمجة وتصميم المواقع بطريقة سهلة وعملية.
+      </p>
 
+      <p class="bio-text">
+        من أهم ما يميز عمر هو شغفه الكبير بتصميم <strong>واجهات المستخدم (UI/UX)</strong> واهتمامه بتجربة المستخدم، حيث يعمل على تقديم مواقع ذات تصميم احترافي وأسلوب سلس يجذب المستخدم، ويسعى ليصبح من أكبر المطورين في العالم ليحدث فرقاً تقنياً حقيقياً في المجتمع العربي.
+      </p>
 
-    <div class="main">
-      <h1 style="font-size: 28px; color: #0d47a1;">من هو المبرمج عمر تامر محمد عادل؟</h1>
-  <p style="font-size: 18px; line-height: 1.8;">
-    <strong>عمر تامر محمد عادل</strong> هو مبرمج ومصمم واجهات مواقع <strong>مصري يبلغ من العمر 13 عامًا</strong>، بدأ رحلته في عالم البرمجة في سن مبكرة، وتمكن خلال وقت قصير من إثبات نفسه كمطور ومبدع في تصميم صفحات الويب وتطبيقات الإنترنت باستخدام لغات البرمجة مثل: 
-    <strong>HTML، CSS، وJavaScript</strong>.
-  </p>
-  <p style="font-size: 18px; line-height: 1.8;">
-    يُعرف عمر بلقبه على الإنترنت <strong>"زعيم البرمجة – Programming Leader"</strong>، ويقدم محتوى تعليمي رائع على قناته الرسمية في YouTube، يساعد فيه الشباب على تعلم البرمجة بطريقة سهلة وعملية.
-  </p>
-  <p style="font-size: 18px; line-height: 1.8;">
-    من أهم ما يميز عمر هو شغفه الكبير بتصميم <strong>واجهات المستخدم (UI)</strong> واهتمامه بتجربة المستخدم، حيث يعمل على تقديم مواقع ذات تصميم احترافي وأسلوب سلس يجذب المستخدم.
-  </p>
-  <h2 style="margin-top: 30px; font-size: 22px; color: #0d47a1;">🔗 روابط مهمة</h2>
-  <ul style="font-size: 18px; line-height: 2;">
-    <li>الموقع الرسمي: <a href="https://omartamer.netlify.app" target="_blank">https://omartamer.netlify.app</a></li>
-    <li>قناة اليوتيوب: <a href="https://www.youtube.com/@omartameradel" target="_blank">https://www.youtube.com/@omartameradel</a></li>
-  </ul>
-
-  <p style="font-size: 18px; line-height: 1.8;">
-    يسعى عمر إلى أن يصبح من أكبر المطورين في العالم، ويطمح إلى تطوير تطبيقات ومواقع تخدم المجتمع العربي وتُحدث فرقًا حقيقيًا.
-  </p>
-</section>
-مهاراتي الأساسية:
-  </p>
-  <ul>
-    <li>إتقان HTML5 وCSS3 لإنشاء هيكل وتصميم صفحات الويب.</li>
-    <li>استخدام JavaScript لإضافة تفاعلات ديناميكية وتحسين تجربة المستخدم.</li>
-    <li>تطبيق تقنيات التصميم المتجاوب (Responsive Design) لضمان توافق المواقع مع جميع الأجهزة.</li>
-    <li>تحسين أداء المواقع من خلال تقنيات التحميل الكسول (Lazy Loading) وتقليل حجم الملفات.</li>
-  </ul>
-  <p>
-  <section class="skills-section">
-    <h2>🧠 المهارات التقنية</h2>
-    <div class="skill-icons">
-      <div class="skill"><img src="https://cdn-icons-png.flaticon.com/512/1051/1051277.png" alt="HTML" title="HTML" /></div>
-      <div class="skill"><img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" alt="CSS" title="CSS" /></div>
-      <div class="skill"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="JavaScript" title="JavaScript" /></div>
-      <div class="skill"><img src="https://cdn-icons-png.flaticon.com/512/919/919851.png" alt="React" title="React" /></div>
-      <div class="skill"><img src="https://firebase.google.com/downloads/brand-guidelines/PNG/logo-vertical.png" alt="Firebase" title="Firebase" /></div>
-    </div>
-  </section>
-     
-      <h3>الخبرات</h3>
-      <ul>
-        <li>
-    أشبال مصر الرقمية - (2024 - الآن)</li>
-        <li>يعمل لدا شركة almentor</li>
-        <li>عمل لدا جوجل</li>
+      <!-- مهاراتي الأساسية -->
+      <div class="section-header">💡 المهارات الأساسية في التطوير</div>
+      <ul class="list-styled">
+        <li>إتقان كامل لـ <strong>HTML5 و CSS3</strong> لإنشاء هيكل وتصميم صفحات ويب عصرية واحترافية.</li>
+        <li>استخدام <strong>JavaScript و React</strong> لإضافة تفاعلات ديناميكية وتحسين تجربة المستخدم بشكل فائق.</li>
+        <li>تطبيق تقنيات <strong>التصميم المتجاوب (Responsive Design)</strong> لضمان توافق المواقع مع كافة الهواتف والشاشات.</li>
+        <li>تحسين أداء وسرعة تحميل المواقع من خلال تقنيات التحميل الكسول (Lazy Loading) وتقليل حجم الملفات.</li>
+        <li>إدارة قواعد البيانات وربط التطبيقات بخدمات الرفع السحابي مثل <strong>Firebase</strong>.</li>
       </ul>
-      <h3>اللغات</h3>
-      <ul>
-        <li>العربية (اللغة الأم)</li>
-        <li>الإنجليزية (جيد)</li>
+
+      <!-- المهارات التقنية -->
+      <div class="section-header">🧠 المهارات والتقنيات البرمجية</div>
+      <div class="skill-grid">
+        <div class="skill-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/1051/1051277.png" alt="HTML5" />
+          <span>HTML5</span>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732190.png" alt="CSS3" />
+          <span>CSS3</span>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="JavaScript" />
+          <span>JavaScript</span>
+        </div>
+        <div class="skill-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/919/919851.png" alt="React" />
+          <span>React.js</span>
+        </div>
+        <div class="skill-card">
+          <img src="https://firebase.google.com/downloads/brand-guidelines/PNG/logo-vertical.png" alt="Firebase" />
+          <span>Firebase</span>
+        </div>
+      </div>
+
+      <!-- الخبرات العملية -->
+      <div class="section-header">🏆 الخبرات والمشاركات العملية</div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h4>🌟 مبادرة أشبال مصر الرقمية (Digital Egypt Cubs)</h4>
+          <p><strong>2024 - الآن |</strong> مشارك ومتدرب متميز في تطوير المهارات التكنولوجية المتقدمة وبناء مشاريع الويب التفاعلية.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>💼 عمل وتدريب لدى شركة almentor</h4>
+          <p>مطور واجهات ومشارك في تحسين بيئة تجربة المستخدم وتطوير التطبيقات.</p>
+        </div>
+        <div class="timeline-item">
+          <h4>💼 عمل وتدريب لدى شركة eyouth</h4>
+          <p>مطور واجهات ومشارك في تحسين بيئة تجربة المستخدم وانشاء مواقع .</p>
+        </div>
+        <div class="timeline-item">
+          <h4>🌍 مشاركات وتدريبات مرتبطة بـ Google</h4>
+          <p>مشارك فعال في الفعاليات والتدريبات التقنية وتطوير الويب الحديث.</p>
+        </div>
+      </div>
+
+      <!-- المؤهلات والإنجازات -->
+      <div class="section-header">🎓 المؤهلات والمشاريع البرمجية</div>
+      <ul class="list-styled">
+        <li>احتراف صناعة وتطوير مواقع الويب المتقدمة (Modern Web Development).</li>
+        <li>بناء وتطوير واجهات وتطبيقات الإنترنت التفاعلية (Web & Mobile Apps UI).</li>
+        <li>تصميم وتطوير أنظمة التعليقات والتفاعلات الديناميكية للمستخدمين في المواقع.</li>
       </ul>
-      <h3>المؤهلات التعليمية</h3>
-      <ul>
-        <li>
-    صناعة الويب</li>
-        <li>صناعة التطبيقات</li>
-        <li>نظام تعليقات وتفاعلات</li>
-      </ul>
-    </div>
+
+      <!-- الروابط الرسمية -->
+      <div class="section-header">🔗 الروابط والمواقع الرسمية</div>
+      <div class="links-box">
+        <div class="link-row">
+          <span>🌐 الموقع الرسمي:</span>
+          <a href="https://omarstor.online" target="_blank">https://omarstor.online</a>
+        </div>
+        <div class="link-row">
+          <span>🎥 قناة اليوتيوب:</span>
+          <a href="https://www.youtube.com/@omartameradel" target="_blank">@omartameradel</a>
+        </div>
+      </div>
+    </main>
   </div>
 
+  <!-- تذيل الصفحة -->
+  <footer>
+    <p><strong>© 2026 عمر تامر محمد عادل - زعيم البرمجة.</strong> جميع الحقوق محفوظة.</p>
+  </footer>
 
+  <!-- مكتبة التحميل إلى PDF عالية الدقة -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script>
+    function downloadPDF() {
+      const element = document.getElementById('cv-content');
+      const btn = document.querySelector('.btn-pdf');
+      
+      // تغيير نص الزر أثناء التجهيز
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '⏳ جارٍ تجهيز ملف الـ PDF...';
+      btn.disabled = true;
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-<script>
-  function downloadPDF() {
-    const element = document.getElementById('cv');
-    
-    // تأخير بسيط للتأكد من تحميل كل شيء
-    setTimeout(() => {
-      html2pdf()
-        .set({
-          margin: 5,
-          filename: 'CV_OmarTamer.pdf',
-          image: { type: 'jpeg', quality: 1 },
-          html2canvas: {
-            scale: 3,
-            useCORS: true,
-            allowTaint: true,
-            logging: true
-          },
-          jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
-        })
-        .from(element)
-        .save();
-    }, 500);
-  }
-</script>
+      // إعدادات فائقة الدقة لمنع قص النصوص وتوضيح الألوان
+      const opt = {
+        margin:       [0, 0, 0, 0],
+        filename:     'CV_Omar_Tamer_Mohamed.pdf',
+        image:        { type: 'jpeg', quality: 1.0 },
+        html2canvas:  { 
+          scale: 2, 
+          useCORS: true, 
+          allowTaint: true,
+          scrollY: 0,
+          windowWidth: 1200
+        },
+        jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+        pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+      };
 
-</div>
-<footer style="text-align: center; padding: 20px; background: #0d47a1; color: white; position: relative; bottom: 0; width: 100%;">
-  <p>© 2025 عمر تامر محمد عادل. جميع الحقوق محفوظة.</p>
-  <p>تم تصميم هذا السيرة الذاتية باستخدام HTML وCSS.</p>
-
-</footer>
-</div>
-
-  
+      setTimeout(() => {
+        html2pdf().set(opt).from(element).save().then(() => {
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+        }).catch(err => {
+          console.error("خطأ أثناء تصدير PDF:", err);
+          btn.innerHTML = originalText;
+          btn.disabled = false;
+          alert("حدث خطأ بسيط، يرجى المحاولة مرة أخرى أو استخدام زر الطباعة 🖨️");
+        });
+      }, 600);
+    }
+  </script>
 </body>
 </html>
-
-
