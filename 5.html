@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قناة بيتي </title>
+    <style>
+        .player-box {
+            position: relative;
+            width: 100%;
+            max-width: 850px;
+            aspect-ratio: 16 / 9;
+            margin: 20px auto;
+            overflow: hidden;
+            background: #000;
+            border-radius: 8px;
+        }
+
+        .player-box iframe {
+            position: absolute;
+            top: 0;
+            left: -18%; /* إزاحة مدروسة لإخفاء الإعلان فقط وإبقاء كادر الفيديو كاملاً */
+            width: 118%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="player-box">
+    <iframe 
+        src="https://www.elahmad.ru/tv/embed.php?id=safatv" 
+        scrolling="no" 
+        allow="autoplay; fullscreen"
+        sandbox="allow-scripts allow-same-origin">
+    </iframe>
+</div>
+
+</body>
+</html>
